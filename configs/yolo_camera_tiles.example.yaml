@@ -1,0 +1,13 @@
+# Replace this path with the private detector dataset location on your server.
+# Images and detection labels are intentionally not part of the public still-image data.
+path: /absolute/path/to/camera_tiles
+train: images/train
+val: images/val
+# Add test only when an independently labeled detector test split is available.
+# test: images/test
+names:
+  0: other
+  1: judge_clerk
+  2: suspect
+  3: screen
+  4: no_signal

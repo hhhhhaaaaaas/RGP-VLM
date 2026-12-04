@@ -29,3 +29,8 @@ Official download URLs and full SHA-256 values are recorded in
 `provenance/weights_manifest.json`. The local release package contains no
 pretrained, adapter, or classifier tensors. Reproduction downloads are to be
 performed on the training server; all model weights stay on that server.
+
+- Ultralytics YOLO: https://github.com/ultralytics/ultralytics. The detector
+  environment recorded version 8.3.220. Ultralytics uses AGPL-3.0 / enterprise
+  licensing; its terms remain applicable. No Ultralytics model weights or
+  third-party package source are bundled in this repository.

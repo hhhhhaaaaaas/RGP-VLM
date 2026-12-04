@@ -151,3 +151,12 @@ TeX Live/Overleaf 环境编译 SVG。代码入口、复现配置和结果路径�
 
 代码继续采用 MIT，第三方组件保留其许可证；论文和图片不自动适用代码的
 MIT 许可，数据条款见 `DATASET_LICENSE.md`。
+
+
+## YOLO区域检测
+
+服务器原始训练、验证及裁剪测试源码与`exp33`日志已收录。新的可移植入口为
+`scripts/yolo/train.py`、`scripts/yolo/evaluate.py`及`scripts/yolo/predict.py`。
+安装与运行步骤见 [YOLO训练与测试](docs/YOLO.md)，五类示例配置在
+`configs/yolo_camera_tiles.example.yaml`。YOLO源码与本文的八行为分类代码分开维护；
+真实庭审区域检测图片及模型权重没有公开上传。

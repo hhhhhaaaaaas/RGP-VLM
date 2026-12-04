@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-04",
+  "downloaded_files": [
+    {
+      "path": "source/train.py",
+      "sha256": "be4a8cf7832b2b66d1eb6076bafa5ceaae9c7311eea1cbd10ee6ba5e4c2b050c",
+      "bytes": 3193
+    },
+    {
+      "path": "source/test_yolo_best.py",
+      "sha256": "a2e6857533aac8261482dce8fee19625a9e7b58ccf625fd7101de0a4ba40bee9",
+      "bytes": 1924
+    },
+    {
+      "path": "source/yolov8_validator.py",
+      "sha256": "e286d56d74f91e35b6c21cf0aa5e93aae3ab5a1bd8da8f7f1f9cde98b964bf30",
+      "bytes": 14657
+    },
+    {
+      "path": "runs/exp33/args.yaml",
+      "sha256": "af6831b14c9638293a44479777822065dbd5164d8ecec9759ee0932aca20ca8b",
+      "bytes": 1574
+    },
+    {
+      "path": "runs/exp33/results.csv",
+      "sha256": "357246e43837c328c14550ced29428bb3a63bd8cd9502b06b3c413cf7bbe4ad5",
+      "bytes": 10196
+    }
+  ],
+  "weights_downloaded": false,
+  "images_downloaded": false,
+  "scope": "Only region-related reusable source plus exp33 logs; unrelated task configurations and runs excluded."
+}
