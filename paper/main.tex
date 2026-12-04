@@ -21,6 +21,7 @@
 \biboptions{numbers,sort&compress}
 \newcommand{\pending}{\textit{TBD}}
 \newcommand{\method}{RGP-VLM}
+\newcommand{\projecturl}{\url{https://github.com/hhhhhaaaaaas/RGP-VLM}}
 \newcommand{\draftnote}[1]{\par\smallskip\noindent
 {\small\color{blue!55!black}\textbf{Drafting note.} #1}\par\smallskip}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
@@ -223,6 +224,8 @@ and confirmation on identical per-frame predictions from video. This
 evidence is intended to guide practical deployment and
 identify conditions where human review or an insufficient-evidence outcome
 remains necessary.
+
+The code and released datasets are available at \projecturl.
 
 % ==================== 2 相关研究 ====================
 \section{Related Work}\label{sec:related}
@@ -494,10 +497,11 @@ separate target-annotated multiview set, and event recall, false alerts per
 hour, and alert delay require timestamped held-out video with person-linked
 event annotations.
 
-The dataset version, annotation schema, source-group identifiers, and split
-manifest will accompany any confirmed data access arrangement. Access and
-redistribution will be determined after source permissions and privacy
-requirements are verified; a public release is not assumed at this stage.
+The project repository provides the released synthetic behavior images,
+the separate camera-tile detection images, their annotations, and split
+manifests. Dataset access and reuse terms are specified in the repository's
+\texttt{DATASET\_LICENSE.md}. Source videos and confidential paired
+full-scene materials for the ablation study are excluded from this release.
 
 % ==================== 4 方法 ====================
 \section{\method{} Recognition Framework}
@@ -1141,11 +1145,17 @@ future directions. Introduce no new results or unsupported first claims.}
 
 % ==================== 声明和附录 ====================
 \section*{Declarations}
-\noindent\textbf{Data availability.} \pending{}: state the confirmed access
-model and provide a persistent link when available.
+\noindent\textbf{Data availability.} Released behavior-recognition and
+camera-tile detection images, annotations, and split manifests are available
+at \projecturl. Dataset access and reuse terms are provided in
+\texttt{DATASET\_LICENSE.md}. Source videos and confidential paired
+full-scene materials are not included.
 
-\smallskip\noindent\textbf{Code availability.} \pending{}: provide repository,
-version, environment, and evaluation instructions if release is confirmed.
+\smallskip\noindent\textbf{Code availability.} Training, evaluation, and
+end-to-end inference code, including the YOLO and baseline implementations,
+configurations, and environment instructions, are available at \projecturl{}
+(code version \href{https://github.com/hhhhhaaaaaas/RGP-VLM/commit/8aa60e86f10500e66a670bdda70b9b275fa5209b}{\texttt{8aa60e8}}).
+Model weights are not distributed with the repository.
 
 \smallskip\noindent\textbf{Funding.} \pending{}: confirm actual funding sources.
 
