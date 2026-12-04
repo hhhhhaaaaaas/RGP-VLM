@@ -1,0 +1,64 @@
+{
+  "test_kind": "real-model repeated-still integration smoke; not natural consecutive video",
+  "model": "Qwen3-VL-8B-Instruct + LoRA step-615",
+  "frame_count": 3,
+  "unique_source_images": 1,
+  "tasks": [
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "B8"
+  ],
+  "detected_people_per_frame": [
+    2,
+    2,
+    2
+  ],
+  "vlm_calls": 48,
+  "valid_predictions": 48,
+  "elapsed_seconds": 79.41425895318389,
+  "confirmed_alerts": 6,
+  "assertions_passed": true,
+  "gpu_model": "NVIDIA RTX 6000 Ada Generation",
+  "date": "2026-12-04",
+  "source_image": "datasets/camera_tiles_v1/images/val/val_0002.jpg",
+  "prediction_status_counts": {
+    "absent": 30,
+    "present": 18
+  },
+  "settings": {
+    "camera_class": 1,
+    "camera_anchor": [
+      0.8338798522949219,
+      0.16725489298502605
+    ],
+    "camera_iou": 0.8,
+    "person_iou": 0.3,
+    "crop_margin": 0.1,
+    "min_crop_side": 24,
+    "max_gap_ms": 1500.0,
+    "max_people": 8,
+    "max_calls": 512
+  },
+  "source_sha256": {
+    "src/courtroom_bench/pipeline/__init__.py": "ccfa8eae151d6ef5b6b0dac31d043a628d97a5014a3f132d765504816d23e12e",
+    "src/courtroom_bench/pipeline/api.py": "da076f7ba7a383e01c9d6c23719c50d38224f3634d630ffc5d82822b9db2cc9b",
+    "src/courtroom_bench/pipeline/backends.py": "67a857a7cbb388fabb9362b595785556b155eb872e6533930e76b5e691da78f4",
+    "src/courtroom_bench/pipeline/core.py": "d8ceaaf9aa3a366f398cde9925bdf44e79a75ea79f43ecd20dec3451ddd1c6a4"
+  },
+  "server_runtime": {
+    "python": "3.10.19",
+    "torch": "2.6.0",
+    "transformers": "4.57.1",
+    "peft": "0.17.1",
+    "ultralytics": "8.3.220",
+    "fastapi": "0.123.3",
+    "starlette": "0.50.0",
+    "uvicorn": "0.38.0",
+    "Pillow": "11.3.0"
+  }
+}

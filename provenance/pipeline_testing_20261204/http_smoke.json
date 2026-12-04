@@ -1,0 +1,11 @@
+{
+  "test_kind": "real HTTP server startup via app factory plus CLI upload and download",
+  "models_injected": false,
+  "frame_count": 1,
+  "tasks": [
+    "B3"
+  ],
+  "vlm_calls": 2,
+  "assertions_passed": true,
+  "elapsed_seconds": 9.058431213721633
+}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RGP-VLM 连续帧分析</title>
+<style>
+body{font:16px/1.6 system-ui,sans-serif;margin:0;background:#f3f5f8;color:#172638}main{max-width:1050px;margin:32px auto;padding:24px;background:white;border-radius:14px}h1{font-size:26px;margin-top:0}label{display:inline-block;margin:8px 14px 8px 0}input,button{font:inherit}input[type=number]{width:90px}button{cursor:pointer;border:0;border-radius:6px;padding:7px 14px;background:#1858ad;color:white}button:disabled{opacity:.5}li button{margin-left:8px;padding:1px 8px}li{padding:4px}fieldset{border:1px solid #ccd4df;border-radius:8px}#status{white-space:pre-wrap;margin:18px 0}#results{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}#results img{width:100%;height:auto;border:1px solid #ddd}small,.hint{color:#536477}pre{overflow:auto;font-size:12px;max-height:350px}code{background:#eef1f6;padding:2px 5px}
+</style><main>
+<h1>RGP-VLM 连续帧分析</h1>
+<p>选择同一路庭审录像的连续图片，按拍摄时间排列。系统会返回人物框、行为判断、连续确认记录和标注图片。</p>
+<label>连续帧图片 <input id="files" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
+<ol id="order"></ol>
+<p class="hint">列表顺序就是分析顺序，默认按文件名自然排序，可用箭头调整。请从原视频确认时间顺序；图片本身不提供连续性的证明。</p>
+<label>帧间隔（毫秒） <input id="gap" type="number" min="1" step="1" value="500"></label>
+<label>连续确认K <input id="k" type="number" min="1" max="30" value="3"></label>
+<label>接口密钥（如已配置） <input id="key" type="password" autocomplete="off"></label>
+<fieldset><legend>检测任务</legend><div id="tasks"></div></fieldset>
+<p><button id="analyze">开始分析</button> <button id="download" hidden>下载完整结果</button></p>
+<small>标注：红色=已连续确认；橙色=尚待确认或证据不足；绿色=未识别到目标行为。人物编号仅在本次上传中有效。</small>
+<div id="status" role="status"></div><div id="results"></div>
+<details><summary>查看结构化结果</summary><pre id="json"></pre></details>
+</main><script>
+const $=id=>document.getElementById(id);let files=[],result=null,urls=[];
+const taskNames={B1:'玩手机',B2:'打电话',B3:'吸烟',B4:'起身离席',B5:'坐姿不端正',B6:'喝水',B7:'疑似瞌睡',B8:'激烈行为'};
+for(const [id,name] of Object.entries(taskNames)){const label=document.createElement('label'),box=document.createElement('input');box.type='checkbox';box.value=id;box.checked=true;label.append(box,document.createTextNode(' '+id+' '+name));$('tasks').append(label);}
+function drawOrder(){ $('order').replaceChildren();files.forEach((file,index)=>{const item=document.createElement('li');item.append(document.createTextNode(file.name));for(const [text,delta] of [['↑',-1],['↓',1]]){const button=document.createElement('button');button.textContent=text;button.disabled=index+delta<0||index+delta>=files.length;button.onclick=()=>{[files[index],files[index+delta]]=[files[index+delta],files[index]];drawOrder();};item.append(button);}$('order').append(item);});}
+$('files').onchange=()=>{files=Array.from($('files').files).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));drawOrder();};
+function headers(){const key=$('key').value;return key?{'X-API-Key':key}:{};}
+async function checked(response){if(!response.ok){const text=await response.text();throw new Error('HTTP '+response.status+': '+text);}return response;}
+$('analyze').onclick=async()=>{if(!files.length){$('status').textContent='请先选择图片';return;}const gap=Number($('gap').value),k=Number($('k').value);if(!(gap>0)||!Number.isInteger(k)||k<1||k>30){$('status').textContent='请填写有效帧间隔和K';return;}
+const selected=Array.from($('tasks').querySelectorAll('input:checked')).map(x=>x.value);if(!selected.length){$('status').textContent='请至少选择一个任务';return;}
+$('analyze').disabled=true;$('download').hidden=true;$('results').replaceChildren();$('json').textContent='';for(const url of urls)URL.revokeObjectURL(url);urls=[];$('status').textContent='正在分析，请等待。任务数量和人物数量会影响推理耗时。';
+try{const form=new FormData();files.forEach(file=>form.append('files',file));form.append('timestamps_ms',JSON.stringify(files.map((_,i)=>i*gap)));form.append('tasks',selected.join(','));form.append('k',k);
+result=await (await checked(await fetch('/api/analyze',{method:'POST',headers:headers(),body:form}))).json();$('json').textContent=JSON.stringify(result,null,2);$('status').textContent=`完成：${result.frame_count}帧，${result.alerts.length}次连续确认，用时${result.elapsed_seconds.toFixed(1)}秒。`;
+for(const frame of result.frames){const card=document.createElement('div'),caption=document.createElement('p'),image=document.createElement('img');caption.textContent=`第${frame.frame_index+1}帧 · ${frame.timestamp_ms}ms · ${frame.status}`;const response=await checked(await fetch(frame.annotated_url,{headers:headers()}));const url=URL.createObjectURL(await response.blob());urls.push(url);image.src=url;image.alt=caption.textContent;card.append(image,caption);$('results').append(card);}$('download').hidden=false;
+}catch(error){$('status').textContent=error.message;}finally{$('analyze').disabled=false;}};
+$('download').onclick=async()=>{try{const response=await checked(await fetch(result.download_url,{headers:headers()}));const url=URL.createObjectURL(await response.blob()),a=document.createElement('a');a.href=url;a.download='rgp-vlm-'+result.request_id+'.zip';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}catch(error){$('status').textContent=error.message;}};
+</script></html>

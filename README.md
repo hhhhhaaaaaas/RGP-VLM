@@ -4,6 +4,15 @@
 
 结果入口：[八模型对比报告](results/comparison/对比报告.md)、[综合对比表](results/comparison/综合对比.csv)、[全部错误图片](results/comparison/全部错误图片.csv)。综合表每行一个模型，合并总体准确率、八项行为准确率、P/R 和二分类 Macro-F1。姿态基线详见 [ResNet-50姿态＋MLP说明](docs/ResNet50_Pose_MLP.md) 和 [RTMPose＋MLP说明](docs/RTMPose_MLP.md)。
 
+## 完整推理服务
+
+新增连续帧上传页与API，串联 **YOLO庭审画面检测→人物检测与裁剪→VLM/LoRA八项行为判断→同人连续K帧确认→原图标注和结果下载**。使用服务器已有权重，支持基座及LoRA；每次请求的人物关联独立。安装、配置、启动与调用见 [完整流程说明](docs/PIPELINE.md)，测试范围见 [测试记录](docs/PIPELINE_TESTING.md)。
+
+```bash
+python scripts/serve_pipeline.py --config configs/pipeline.local.yaml
+# 浏览器访问 http://127.0.0.1:8010/
+```
+
 ## 数据与任务
 
 | ID | 检测任务 |

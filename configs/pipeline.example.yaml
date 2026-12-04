@@ -1,0 +1,38 @@
+# Copy to a private server config and point to existing checkpoints. No auto-downloads.
+models:
+  camera:
+    weights: /server/path/camera_tiles/best.pt
+    device: cpu
+    confidence: 0.25
+    image_size: 640
+  person:
+    weights: /server/path/coco/yolo11x.pt
+    device: cpu
+    confidence: 0.25
+    image_size: 640
+  vlm:
+    model_path: /server/path/Qwen3-VL-8B-Instruct
+    adapter_path: /server/path/8b/checkpoint-615
+    prompts_path: datasets/courtroom_v1/prompts.json
+    # B6 has two historical prompts: 0 is the original training variant.
+    prompt_variants: {B6: 0}
+    dtype: bfloat16
+    image_max_pixels: 589824
+pipeline:
+  camera_class: 1
+  # A normalized point INSIDE the intended tile; e.g. upper right. No class-only substitution.
+  camera_anchor: [0.75, 0.25]
+  camera_iou: 0.8
+  person_iou: 0.3
+  crop_margin: 0.1
+  min_crop_side: 24
+  max_gap_ms: 1500
+  max_people: 8
+  max_calls: 512
+limits:
+  max_frames: 30
+  max_file_bytes: 12582912
+  max_total_bytes: 67108864
+  max_pixels: 20000000
+output_dir: outputs/pipeline
+api_key_env: RGP_API_KEY

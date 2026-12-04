@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-04",
+  "kind": "unit and upload API regression with explicit test doubles",
+  "tests": 60,
+  "failures": 0,
+  "errors": 0,
+  "elapsed_seconds": 1.214,
+  "python": "3.12.14",
+  "platform": "Windows",
+  "dependencies": {
+    "pytest": "9.1.1",
+    "fastapi": "0.162.0",
+    "starlette": "1.10.0",
+    "httpx": "0.28.1",
+    "Pillow": "12.3.0"
+  },
+  "warning": "Starlette TestClient httpx deprecation (one warning)",
+  "real_model_accuracy_measured": false
+}
