@@ -1,0 +1,262 @@
+{
+  "source": "C:\\Users\\dzl\\Desktop\\多模态庭审_项目\\data_sets\\评测结果\\8B重训与30B对比_20261127_134210",
+  "test_sha256_server": "b17afd132f217a327ffa434f595cb1b60204f2da6fed41785375ffeaf3b22848",
+  "four_models": [
+    {
+      "model": "8B base",
+      "records": 1157,
+      "correct": 1084,
+      "accuracy_percent": 93.6905790838375,
+      "mean_task_accuracy_percent": 93.82571170260307,
+      "precision_percent": 95.0413223140496,
+      "recall_percent": 86.25,
+      "pooled_macro_f1_percent": 92.86293119984317,
+      "mean_task_positive_f1_percent": 88.97766619476334,
+      "hard_fp": 18,
+      "hard_negatives": 357,
+      "hard_fpr_percent": 5.042016806722689,
+      "ordinary_fp": 0,
+      "invalid_json": 0
+    },
+    {
+      "model": "8B + LoRA",
+      "records": 1157,
+      "correct": 1098,
+      "accuracy_percent": 94.90060501296456,
+      "mean_task_accuracy_percent": 94.93048446277098,
+      "precision_percent": 87.47252747252747,
+      "recall_percent": 99.5,
+      "pooled_macro_f1_percent": 94.5277747716332,
+      "mean_task_positive_f1_percent": 93.2180109645706,
+      "hard_fp": 57,
+      "hard_negatives": 357,
+      "hard_fpr_percent": 15.966386554621847,
+      "ordinary_fp": 0,
+      "invalid_json": 0
+    },
+    {
+      "model": "30B-A3B base",
+      "records": 1157,
+      "correct": 1090,
+      "accuracy_percent": 94.20916162489196,
+      "mean_task_accuracy_percent": 94.33630047763786,
+      "precision_percent": 97.98270893371757,
+      "recall_percent": 85.0,
+      "pooled_macro_f1_percent": 93.37755190086018,
+      "mean_task_positive_f1_percent": 89.73450838777683,
+      "hard_fp": 7,
+      "hard_negatives": 357,
+      "hard_fpr_percent": 1.9607843137254901,
+      "ordinary_fp": 0,
+      "invalid_json": 0
+    },
+    {
+      "model": "30B-A3B + LoRA",
+      "records": 1157,
+      "correct": 1115,
+      "accuracy_percent": 96.36992221261885,
+      "mean_task_accuracy_percent": 96.42042868552919,
+      "precision_percent": 91.05504587155964,
+      "recall_percent": 99.25,
+      "pooled_macro_f1_percent": 96.06719930592874,
+      "mean_task_positive_f1_percent": 95.06999633181465,
+      "hard_fp": 39,
+      "hard_negatives": 357,
+      "hard_fpr_percent": 10.92436974789916,
+      "ordinary_fp": 0,
+      "invalid_json": 0
+    }
+  ],
+  "per_task_accuracy": [
+    {
+      "id": "B1",
+      "task": "玩手机",
+      "english": "Phone interaction",
+      "records": 137,
+      "positive_records": 50,
+      "ordinary_negative_records": 50,
+      "hard_negative_records": 37,
+      "8B_base_correct": 133,
+      "8B_base_accuracy_percent": 97.08029197080292,
+      "8B_new_LoRA_1epoch_correct": 133,
+      "8B_new_LoRA_1epoch_accuracy_percent": 97.08029197080292,
+      "30B_base_correct": 137,
+      "30B_base_accuracy_percent": 100.0,
+      "30B_LoRA_1epoch_correct": 136,
+      "30B_LoRA_1epoch_accuracy_percent": 99.27007299270073
+    },
+    {
+      "id": "B2",
+      "task": "打电话",
+      "english": "Handheld phone call",
+      "records": 141,
+      "positive_records": 50,
+      "ordinary_negative_records": 50,
+      "hard_negative_records": 41,
+      "8B_base_correct": 138,
+      "8B_base_accuracy_percent": 97.87234042553192,
+      "8B_new_LoRA_1epoch_correct": 131,
+      "8B_new_LoRA_1epoch_accuracy_percent": 92.90780141843972,
+      "30B_base_correct": 139,
+      "30B_base_accuracy_percent": 98.58156028368793,
+      "30B_LoRA_1epoch_correct": 136,
+      "30B_LoRA_1epoch_accuracy_percent": 96.45390070921985
+    },
+    {
+      "id": "B3",
+      "task": "吸烟",
+      "english": "Smoking",
+      "records": 140,
+      "positive_records": 50,
+      "ordinary_negative_records": 50,
+      "hard_negative_records": 40,
+      "8B_base_correct": 137,
+      "8B_base_accuracy_percent": 97.85714285714285,
+      "8B_new_LoRA_1epoch_correct": 132,
+      "8B_new_LoRA_1epoch_accuracy_percent": 94.28571428571428,
+      "30B_base_correct": 136,
+      "30B_base_accuracy_percent": 97.14285714285714,
+      "30B_LoRA_1epoch_correct": 133,
+      "30B_LoRA_1epoch_accuracy_percent": 95.0
+    },
+    {
+      "id": "B4",
+      "task": "起身离席",
+      "english": "Rising or leaving a seat",
+      "records": 147,
+      "positive_records": 50,
+      "ordinary_negative_records": 50,
+      "hard_negative_records": 47,
+      "8B_base_correct": 132,
+      "8B_base_accuracy_percent": 89.79591836734694,
+      "8B_new_LoRA_1epoch_correct": 135,
+      "8B_new_LoRA_1epoch_accuracy_percent": 91.83673469387756,
+      "30B_base_correct": 120,
+      "30B_base_accuracy_percent": 81.63265306122449,
+      "30B_LoRA_1epoch_correct": 145,
+      "30B_LoRA_1epoch_accuracy_percent": 98.63945578231292
+    },
+    {
+      "id": "B5",
+      "task": "坐姿不端正",
+      "english": "Atypical seated posture",
+      "records": 150,
+      "positive_records": 50,
+      "ordinary_negative_records": 50,
+      "hard_negative_records": 50,
+      "8B_base_correct": 120,
+      "8B_base_accuracy_percent": 80.0,
+      "8B_new_LoRA_1epoch_correct": 139,
+      "8B_new_LoRA_1epoch_accuracy_percent": 92.66666666666666,
+      "30B_base_correct": 130,
+      "30B_base_accuracy_percent": 86.66666666666667,
+      "30B_LoRA_1epoch_correct": 143,
+      "30B_LoRA_1epoch_accuracy_percent": 95.33333333333334
+    },
+    {
+      "id": "B6",
+      "task": "喝水",
+      "english": "Drinking",
+      "records": 142,
+      "positive_records": 50,
+      "ordinary_negative_records": 50,
+      "hard_negative_records": 42,
+      "8B_base_correct": 142,
+      "8B_base_accuracy_percent": 100.0,
+      "8B_new_LoRA_1epoch_correct": 142,
+      "8B_new_LoRA_1epoch_accuracy_percent": 100.0,
+      "30B_base_correct": 142,
+      "30B_base_accuracy_percent": 100.0,
+      "30B_LoRA_1epoch_correct": 142,
+      "30B_LoRA_1epoch_accuracy_percent": 100.0
+    },
+    {
+      "id": "B7",
+      "task": "疑似瞌睡",
+      "english": "Suspected drowsiness",
+      "records": 150,
+      "positive_records": 50,
+      "ordinary_negative_records": 50,
+      "hard_negative_records": 50,
+      "8B_base_correct": 139,
+      "8B_base_accuracy_percent": 92.66666666666666,
+      "8B_new_LoRA_1epoch_correct": 140,
+      "8B_new_LoRA_1epoch_accuracy_percent": 93.33333333333333,
+      "30B_base_correct": 142,
+      "30B_base_accuracy_percent": 94.66666666666667,
+      "30B_LoRA_1epoch_correct": 138,
+      "30B_LoRA_1epoch_accuracy_percent": 92.0
+    },
+    {
+      "id": "B8",
+      "task": "激烈行为",
+      "english": "Heated gestures",
+      "records": 150,
+      "positive_records": 50,
+      "ordinary_negative_records": 50,
+      "hard_negative_records": 50,
+      "8B_base_correct": 143,
+      "8B_base_accuracy_percent": 95.33333333333334,
+      "8B_new_LoRA_1epoch_correct": 146,
+      "8B_new_LoRA_1epoch_accuracy_percent": 97.33333333333334,
+      "30B_base_correct": 144,
+      "30B_base_accuracy_percent": 96.0,
+      "30B_LoRA_1epoch_correct": 142,
+      "30B_LoRA_1epoch_accuracy_percent": 94.66666666666667
+    }
+  ],
+  "splits": {
+    "train": {
+      "records": 4920,
+      "unique_images": 3117,
+      "hard_records": 120,
+      "labels": {
+        "有违规": 2400,
+        "无违规": 2520
+      }
+    },
+    "val": {
+      "records": 1040,
+      "unique_images": 690,
+      "hard_records": 240,
+      "labels": {
+        "有违规": 400,
+        "无违规": 640
+      }
+    },
+    "test": {
+      "records": 1157,
+      "unique_images": 807,
+      "hard_records": 357,
+      "labels": {
+        "有违规": 400,
+        "无违规": 757
+      }
+    }
+  },
+  "accuracy_definition": "Correct binary predictions divided by all task records, including hard negatives; invalid JSON is incorrect. Pooled accuracy weights tasks by record count.",
+  "selected_8b": {
+    "adapter": "/home/autogpt/llama_factory3/LLaMA-Factory-main/saves/courtroom_qwen3vl8b_lora_1epoch_20261127_134210/model/checkpoint-615",
+    "checkpoint": "checkpoint-615",
+    "selection_report": "/home/autogpt/llama_factory3/LLaMA-Factory-main/saves/courtroom_qwen3vl8b_lora_1epoch_20261127_134210/comparison/8b_validation/selection_report.json",
+    "validation_sha256": "378df1163337e422bdb2667f6847a341ef993db20d4e5d83c2242bf9f306af19",
+    "test_used_for_selection": false,
+    "selection_rule": {
+      "reference": "checkpoint-615",
+      "eligible": "New checkpoint only; zero invalid JSON; total and each-task violation TP >= reference on validation.",
+      "ranking": [
+        "hard false positives",
+        "worst-task hard false positives",
+        "ordinary false positives",
+        "descending macro-F1",
+        "earlier step"
+      ],
+      "frozen_before_predictions": true,
+      "test_not_used": true
+    }
+  },
+  "selected_30b": "/home/autogpt/llama_factory3/LLaMA-Factory-main/saves/courtroom_qwen3vl30b_lora_1epoch_20261125_175012/model/checkpoint-492",
+  "results_independently_recomputed": true,
+  "test_used_for_checkpoint_selection": false,
+  "training_seed_count": 1
+}

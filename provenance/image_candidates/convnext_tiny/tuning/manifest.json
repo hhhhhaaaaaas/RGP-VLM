@@ -1,0 +1,53 @@
+{
+  "model": "convnext_tiny",
+  "data": "/home/autogpt/llama_factory3/LLaMA-Factory-main/data/courtroom_random_180_384_20261125",
+  "output": "/home/autogpt/courtroom_behavior_benchmark_20261127/tuning/convnext_tiny",
+  "cache": "/home/autogpt/courtroom_behavior_benchmark_20261127/cache",
+  "epochs": 30,
+  "patience": 8,
+  "batch_size": 64,
+  "workers": 4,
+  "seed": 42,
+  "learning_rate": 1e-05,
+  "head_learning_rate": 0.001,
+  "validation_only": true,
+  "smoke": false,
+  "tasks": [
+    "玩手机",
+    "打电话",
+    "吸烟",
+    "起身离席",
+    "坐姿不端正",
+    "喝水",
+    "疑似瞌睡",
+    "激烈行为"
+  ],
+  "device": "cuda",
+  "gpu_uuid_filter": "GPU-8e72c4f6-6649-2162-8b7b-758557682909",
+  "loss": "BCE on observed task only (gather); unknown labels masked",
+  "selection": "max validation mean task binary macro-F1, then min validation BCE",
+  "threshold": 0.5,
+  "optimizer": "AdamW",
+  "train_records": 4920,
+  "val_records": 1040,
+  "split_sha256": {
+    "train": "c5d59e808381f3025c98694590a592de5c4c669b8556f97b3cf7b5c30bc2fece",
+    "val": "378df1163337e422bdb2667f6847a341ef993db20d4e5d83c2242bf9f306af19",
+    "test": "b17afd132f217a327ffa434f595cb1b60204f2da6fed41785375ffeaf3b22848"
+  },
+  "test_used_for_selection": false,
+  "versions": {
+    "torch": "2.6.0",
+    "torchvision": "0.21.0",
+    "numpy": "1.26.4",
+    "Pillow": "11.3.0"
+  },
+  "weight_decay": 0.01,
+  "trainable_parameters": 27826280,
+  "input_representation": "224x224 letterboxed RGB",
+  "pretrained": "ImageNet-1K V1",
+  "best_epoch": 1,
+  "completed_epochs": 9,
+  "elapsed_training_seconds": 175.60209488868713,
+  "checkpoint_sha256": "83eb740eb672486ba1364f9dce3e025f869fda0d3af867ed846837c04e044ba2"
+}

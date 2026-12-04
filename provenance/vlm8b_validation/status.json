@@ -1,0 +1,15 @@
+{
+  "state": "completed",
+  "pid": 561426,
+  "model": "checkpoint-492",
+  "completed": 1040,
+  "total_per_model": 1040,
+  "models_finished": 7,
+  "models_total": 7,
+  "started_unix": 1795759626.3062627,
+  "updated_unix": 1795761125.5244727,
+  "model_started_unix": 1795760917.2193122,
+  "model_elapsed_seconds": 208.3051609992981,
+  "selected_checkpoint": "checkpoint-615",
+  "finished_unix": 1795761126.4594169
+}

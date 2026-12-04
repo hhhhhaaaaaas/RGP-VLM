@@ -1,0 +1,22 @@
+{
+  "state": "completed",
+  "model": "clip_linear",
+  "best_epoch": 42,
+  "epochs": 57,
+  "overall": {
+    "n": 1157,
+    "correct": 967,
+    "accuracy": 0.8357821953327571,
+    "precision": 0.8125,
+    "recall": 0.6825,
+    "f1": 0.7418478260869565,
+    "macro_f1": 0.8107211247038077,
+    "tp": 273,
+    "tn": 694,
+    "fp": 63,
+    "fn": 127,
+    "mean_task_accuracy": 0.832879341457452,
+    "mean_task_macro_f1": 0.801237755088603
+  },
+  "unix": 1795767442.70436
+}

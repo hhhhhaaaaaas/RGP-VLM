@@ -1,0 +1,18 @@
+{
+  "selected": "differential",
+  "candidates": {
+    "uniform": {
+      "folder": "/home/autogpt/courtroom_behavior_benchmark_20261127/results/resnet50",
+      "score": 0.6938669337464964,
+      "val_loss": 0.9117972305187813,
+      "epoch": 1
+    },
+    "differential": {
+      "folder": "/home/autogpt/courtroom_behavior_benchmark_20261127/tuning/resnet50",
+      "score": 0.7728939734431962,
+      "val_loss": 0.722643508360936,
+      "epoch": 9
+    }
+  },
+  "test_used_for_selection": false
+}

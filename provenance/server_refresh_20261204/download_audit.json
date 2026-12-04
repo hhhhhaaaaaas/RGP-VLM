@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-04",
+  "splits": {
+    "train": {
+      "records": 4920,
+      "sha256": "c5d59e808381f3025c98694590a592de5c4c669b8556f97b3cf7b5c30bc2fece"
+    },
+    "val": {
+      "records": 1040,
+      "sha256": "378df1163337e422bdb2667f6847a341ef993db20d4e5d83c2242bf9f306af19"
+    },
+    "test": {
+      "records": 1157,
+      "sha256": "b17afd132f217a327ffa434f595cb1b60204f2da6fed41785375ffeaf3b22848"
+    }
+  },
+  "server_images_checked": 4617,
+  "existing_images_matching": 4617,
+  "downloaded_files": [
+    "provenance/server_refresh_20261204/executed/src/courtroom_bench/__init__.py",
+    "provenance/server_refresh_20261204/executed/src/courtroom_bench/data.py",
+    "provenance/server_refresh_20261204/executed/src/courtroom_bench/evaluate.py",
+    "provenance/server_refresh_20261204/executed/src/courtroom_bench/metrics.py",
+    "provenance/server_refresh_20261204/executed/src/courtroom_bench/pose.py",
+    "provenance/server_refresh_20261204/executed/src/courtroom_bench/resnet_pose.py",
+    "provenance/server_refresh_20261204/executed/src/courtroom_bench/train.py"
+  ],
+  "executed_source_files": 7,
+  "llamafactory_source_files": 177,
+  "weights_downloaded": false,
+  "credentials_stored": false
+}

@@ -1,0 +1,9 @@
+{
+  "prepared_date": "2026-12-04",
+  "image_count": 4614,
+  "model_weights_included": false,
+  "alternate_resolution_images_included": false,
+  "authoritative_label_bytes_changed": false,
+  "paper_source": "paper/main.tex",
+  "code_source": "Training-server source plus portable reproduction entry points"
+}

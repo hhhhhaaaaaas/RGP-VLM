@@ -1,0 +1,106 @@
+{
+  "title": "空间消融模拟排版示例——非实验结果",
+  "purpose": "Layout and experimental-design discussion only.",
+  "model": "Qwen3-VL-30B-A3B-Instruct base, no LoRA",
+  "baseline_source": "courtroom_behavior_benchmark/results/comparison/all_model_metrics.json",
+  "baseline_source_type": "Existing independent-image test predictions, not the new panorama/crop preview.",
+  "matched_full_scene_predictions_available": false,
+  "region_and_full_frame_values_measured": false,
+  "declines_are_absolute_percentage_points": true,
+  "declines_relative_to": "Existing person-crop reference for both illustrative conditions.",
+  "weights": "Existing test record counts are used only as a reference-weighting convention.",
+  "tasks": [
+    "玩手机",
+    "打电话",
+    "吸烟",
+    "起身离席",
+    "坐姿不端正",
+    "喝水",
+    "疑似瞌睡",
+    "激烈行为"
+  ],
+  "groups": [
+    {
+      "input": "人物切图",
+      "status": "既有独立图片测试集的实测参考；不是新合成场景的成绩",
+      "per_task_accuracy_percent": {
+        "玩手机": 100.0,
+        "打电话": 98.58156028368793,
+        "吸烟": 97.14285714285714,
+        "起身离席": 81.63265306122449,
+        "坐姿不端正": 86.66666666666667,
+        "喝水": 100.0,
+        "疑似瞌睡": 94.66666666666667,
+        "激烈行为": 96.0
+      },
+      "assumed_drop_percentage_points": {
+        "玩手机": 0,
+        "打电话": 0,
+        "吸烟": 0,
+        "起身离席": 0,
+        "坐姿不端正": 0,
+        "喝水": 0,
+        "疑似瞌睡": 0,
+        "激烈行为": 0
+      },
+      "reference_weighted_value_percent": 94.20916162489196,
+      "unweighted_mean_percent": 94.33630047763786,
+      "reference_weighted_drop_pp": 0.0
+    },
+    {
+      "input": "法院区域画面",
+      "status": "人为设定的排版示例；未运行模型",
+      "per_task_accuracy_percent": {
+        "玩手机": 87.6,
+        "打电话": 82.88156028368793,
+        "吸烟": 78.94285714285714,
+        "起身离席": 70.33265306122449,
+        "坐姿不端正": 72.86666666666667,
+        "喝水": 83.1,
+        "疑似瞌睡": 80.06666666666668,
+        "激烈行为": 85.2
+      },
+      "assumed_drop_percentage_points": {
+        "玩手机": 12.4,
+        "打电话": 15.7,
+        "吸烟": 18.2,
+        "起身离席": 11.3,
+        "坐姿不端正": 13.8,
+        "喝水": 16.9,
+        "疑似瞌睡": 14.6,
+        "激烈行为": 10.8
+      },
+      "reference_weighted_value_percent": 80.0333621434745,
+      "unweighted_mean_percent": 80.12380047763786,
+      "reference_weighted_drop_pp": 14.17579948141746
+    },
+    {
+      "input": "完整多视角大图",
+      "status": "人为设定的排版示例；未运行模型",
+      "per_task_accuracy_percent": {
+        "玩手机": 73.7,
+        "打电话": 70.68156028368793,
+        "吸烟": 67.74285714285713,
+        "起身离席": 56.03265306122449,
+        "坐姿不端正": 59.866666666666674,
+        "喝水": 71.3,
+        "疑似瞌睡": 67.56666666666666,
+        "激烈行为": 70.6
+      },
+      "assumed_drop_percentage_points": {
+        "玩手机": 26.3,
+        "打电话": 27.9,
+        "吸烟": 29.4,
+        "起身离席": 25.6,
+        "坐姿不端正": 26.8,
+        "喝水": 28.7,
+        "疑似瞌睡": 27.1,
+        "激烈行为": 25.4
+      },
+      "reference_weighted_value_percent": 67.08159031979257,
+      "unweighted_mean_percent": 67.18630047763786,
+      "reference_weighted_drop_pp": 27.127571305099394
+    }
+  ],
+  "warning": "Do not cite these assumed numbers as ablation measurements; no predictions, correctness counts, confidence intervals, or significance claims support them."
+}

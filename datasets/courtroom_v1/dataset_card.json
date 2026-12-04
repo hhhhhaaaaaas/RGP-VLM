@@ -1,0 +1,177 @@
+{
+  "tasks": [
+    "玩手机",
+    "打电话",
+    "吸烟",
+    "起身离席",
+    "坐姿不端正",
+    "喝水",
+    "疑似瞌睡",
+    "激烈行为"
+  ],
+  "splits": {
+    "train": {
+      "records": 4920,
+      "referenced_images": 3117,
+      "counts": {
+        "violation": 2400,
+        "hard": 120,
+        "non_violation": 2520
+      },
+      "per_task": {
+        "玩手机": {
+          "target": 300,
+          "hard": 20,
+          "non_target": 320
+        },
+        "起身离席": {
+          "non_target": 320,
+          "hard": 20,
+          "target": 300
+        },
+        "喝水": {
+          "target": 300,
+          "hard": 0,
+          "non_target": 300
+        },
+        "激烈行为": {
+          "non_target": 320,
+          "hard": 20,
+          "target": 300
+        },
+        "坐姿不端正": {
+          "target": 300,
+          "hard": 20,
+          "non_target": 320
+        },
+        "打电话": {
+          "non_target": 300,
+          "hard": 0,
+          "target": 300
+        },
+        "吸烟": {
+          "non_target": 320,
+          "hard": 20,
+          "target": 300
+        },
+        "疑似瞌睡": {
+          "non_target": 320,
+          "hard": 20,
+          "target": 300
+        }
+      }
+    },
+    "val": {
+      "records": 1040,
+      "referenced_images": 690,
+      "counts": {
+        "violation": 400,
+        "hard": 240,
+        "non_violation": 640
+      },
+      "per_task": {
+        "坐姿不端正": {
+          "target": 50,
+          "hard": 30,
+          "non_target": 80
+        },
+        "疑似瞌睡": {
+          "non_target": 80,
+          "hard": 30,
+          "target": 50
+        },
+        "喝水": {
+          "target": 50,
+          "hard": 30,
+          "non_target": 80
+        },
+        "起身离席": {
+          "target": 50,
+          "hard": 30,
+          "non_target": 80
+        },
+        "打电话": {
+          "non_target": 80,
+          "hard": 30,
+          "target": 50
+        },
+        "玩手机": {
+          "target": 50,
+          "hard": 30,
+          "non_target": 80
+        },
+        "激烈行为": {
+          "non_target": 80,
+          "hard": 30,
+          "target": 50
+        },
+        "吸烟": {
+          "non_target": 80,
+          "hard": 30,
+          "target": 50
+        }
+      }
+    },
+    "test": {
+      "records": 1157,
+      "referenced_images": 807,
+      "counts": {
+        "violation": 400,
+        "hard": 357,
+        "non_violation": 757
+      },
+      "per_task": {
+        "坐姿不端正": {
+          "target": 50,
+          "hard": 50,
+          "non_target": 100
+        },
+        "打电话": {
+          "target": 50,
+          "hard": 41,
+          "non_target": 91
+        },
+        "喝水": {
+          "non_target": 92,
+          "hard": 42,
+          "target": 50
+        },
+        "疑似瞌睡": {
+          "target": 50,
+          "hard": 50,
+          "non_target": 100
+        },
+        "玩手机": {
+          "non_target": 87,
+          "hard": 37,
+          "target": 50
+        },
+        "起身离席": {
+          "target": 50,
+          "hard": 47,
+          "non_target": 97
+        },
+        "激烈行为": {
+          "non_target": 100,
+          "hard": 50,
+          "target": 50
+        },
+        "吸烟": {
+          "target": 50,
+          "hard": 40,
+          "non_target": 90
+        }
+      }
+    }
+  },
+  "unreferenced_images": [],
+  "cross_split_identical_content_hashes": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "synthetic_images": true,
+  "no_temporal_annotations": true,
+  "release_image_count": 4614,
+  "release_notes": "Only images referenced by train.json, val.json and test.json are included; annotation bytes are unchanged from the server."
+}

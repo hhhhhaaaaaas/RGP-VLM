@@ -1,0 +1,13 @@
+Template components: elsarticle.cls and elsarticle-num.bst
+Source: https://github.com/STM-Document-Engineering/elsarticle
+Retrieved: 2026-11-18
+elsarticle class version: 3.4c (2025/01/11)
+
+These files are unmodified components of the Elsevier Elsarticle Bundle.
+Their copyright and license notices are retained in the original files.
+The bundle is distributed under the LaTeX Project Public License, version
+1.3 or (at your option) a later version.
+License: https://www.latex-project.org/lppl.txt
+
+The manuscript outline and author-facing README are project-specific files
+and are not official Elsevier or Neurocomputing instructions.

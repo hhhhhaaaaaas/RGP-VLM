@@ -1,0 +1,26 @@
+{
+  "root": "/home/autogpt/courtroom_behavior_benchmark_20261127",
+  "runtime": "/home/autogpt/courtroom_behavior_benchmark_20261127/.runtime",
+  "torch": "2.6.0+cu124",
+  "torchvision": "0.21.0+cu124",
+  "onnxruntime": "1.20.1",
+  "open_clip": "2.32.0",
+  "rtmpose_source": "class Body:\n    MODE = {\n        'performance': {\n            'det':\n            'https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/onnx_sdk/yolox_x_8xb8-300e_humanart-a39d44ed.zip',  # noqa\n            'det_input_size': (640, 640),\n            'pose':\n            'https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/onnx_sdk/rtmpose-x_simcc-body7_pt-body7_700e-384x288-71d7b7e9_20230629.zip',  # noqa\n            'pose_input_size': (288, 384),\n        },\n        'lightweight': {\n            'det':\n            'https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/onnx_sdk/yolox_tiny_8xb8-300e_humanart-6f3252f9.zip',  # noqa\n            'det_input_size': (416, 416),\n            'pose':\n            'https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/onnx_sdk/rtmpose-s_simcc-body7_pt-body7_420e-256x192-acd4a1ef_20230504.zip',  # noqa\n            'pose_input_size': (192, 256),\n        },\n        'balanced': {\n            'det':\n            'https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/onnx_sdk/yolox_m_8xb8-300e_humanart-c2c7a14a.zip',  # noqa\n            'det_input_size': (640, 640),\n            'pose':\n            'https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/onnx_sdk/rtmpose-m_simcc-body7_pt-body7_420e-256x192-e48f03d0_20230504.zip',  # noqa\n            'pose_input_size': (192, 256),\n        }\n    }\n\n    RTMO_MODE = {\n        'performance': {\n            'pose':\n            'https://download.openmmlab.com/mmpose/v1/projects/rtmo/onnx_sdk/rtmo-l_16xb16-600e_body7-640x640-b37118ce_20231211.zip',  # noqa\n            'pose_input_size': (640, 640),\n        },\n        'lightweight': {\n            'pose':\n            'https://download.openmmlab.com/mmpose/v1/projects/rtmo/onnx_sdk/rtmo-s_8xb32-600e_body7-640x640-dac2bf74_20231211.zip',  # noqa\n            'pose_input_size': (640, 640),\n        },\n        'balanced': {\n            'pose':\n            'https://download.openmmlab.com/mmpose/v1/projects/rtmo/onnx_sdk/rtmo-m_16xb16-600e_body7-640x640-39e78cc4_20231211.zip',  # noqa\n            'pose_input_size': (640, 640),\n        }\n    }\n\n    def __init__(self,\n                 det: str = None,\n                 det_input_size: tuple = (640, 640),\n                 pose: str = None,\n                 pose_input_size: tuple = (288, 384),\n                 mode: str = 'balanced',\n                 to_openpose: bool = False,\n                 backend: str = 'onnxruntime',\n                 device: str = 'cpu'):\n\n        if pose is not None and 'rtmo' in pose:\n            from .. import RTMO\n\n            self.one_stage = True\n\n            pose = self.RTMO_MODE[mode]['pose']\n            pose_input_size = self.RTMO_MODE[mode]['pose_input_size']\n            self.pose_model = RTMO(pose,\n                                   model_input_size=pose_input_size,\n                                   to_openpose=to_openpose,\n                                   backend=backend,\n                                   device=device)\n        else:\n            from .. import YOLOX, RTMPose\n\n            self.one_stage = False\n\n            if pose is None:\n                pose = self.MODE[mode]['pose']\n                pose_input_size = self.MODE[mode]['pose_input_size']\n\n            if det is None:\n                det = self.MODE[mode]['det']\n                det_input_size = self.MODE[mode]['det_input_size']\n\n            self.det_model = YOLOX(det,\n                                   model_input_size=det_input_size,\n                                   backend=backend,\n                                   device=device)\n            self.pose_model = RTMPose(pose,\n                                      model_input_size=pose_input_size,\n                                      to_openpose=to_openpose,\n                                      backend=backend,\n                                      device=device)\n\n    def __call__(self, image: np.ndarray):\n        if self.one_stage:\n            keypoints, scores = self.pose_model(image)\n        else:\n            bboxes = self.det_model(image)\n            keypoints, scores = self.pose_model(image, bboxes=bboxes)\n\n        return keypoints, scores\n",
+  "clip_pretrained": {
+    "url": "https://openaipublic.azureedge.net/clip/models/40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af/ViT-B-32.pt",
+    "hf_hub": "timm/vit_base_patch32_clip_224.openai/",
+    "mean": [
+      0.48145466,
+      0.4578275,
+      0.40821073
+    ],
+    "std": [
+      0.26862954,
+      0.26130258,
+      0.27577711
+    ],
+    "interpolation": "bicubic",
+    "resize_mode": "shortest",
+    "quick_gelu": true
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "models": 6,
+  "predictions_verified": 6240,
+  "validation_records_per_model": 1040,
+  "selected_checkpoint": "checkpoint-492",
+  "selection_matches_frozen_rule": true,
+  "all_per_image_errors_match_predictions": true,
+  "server_result_directory": "/home/autogpt/llama_factory3/LLaMA-Factory-main/saves/courtroom_qwen3vl30b_lora_1epoch_20261125_175012/validation_checkpoint_selection/20261127_121530",
+  "test_predictions_used": false
+}

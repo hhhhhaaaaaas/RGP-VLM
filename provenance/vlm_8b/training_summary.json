@@ -1,0 +1,60 @@
+{
+  "state": "completed",
+  "epochs": 1,
+  "optimizer_steps": 615,
+  "train_records": 4920,
+  "validation_records": 1040,
+  "validation_history": [
+    {
+      "step": 123,
+      "epoch": 0.2,
+      "eval_loss": 0.030412480235099792,
+      "eval_runtime": 61.9375,
+      "eval_samples_per_second": 16.791,
+      "eval_steps_per_second": 4.198
+    },
+    {
+      "step": 246,
+      "epoch": 0.4,
+      "eval_loss": 0.013033509254455566,
+      "eval_runtime": 62.1767,
+      "eval_samples_per_second": 16.727,
+      "eval_steps_per_second": 4.182
+    },
+    {
+      "step": 369,
+      "epoch": 0.6,
+      "eval_loss": 0.013869610615074635,
+      "eval_runtime": 62.5445,
+      "eval_samples_per_second": 16.628,
+      "eval_steps_per_second": 4.157
+    },
+    {
+      "step": 492,
+      "epoch": 0.8,
+      "eval_loss": 0.009978038258850574,
+      "eval_runtime": 61.9575,
+      "eval_samples_per_second": 16.786,
+      "eval_steps_per_second": 4.196
+    },
+    {
+      "step": 615,
+      "epoch": 1.0,
+      "eval_loss": 0.01182757318019867,
+      "eval_runtime": 61.8553,
+      "eval_samples_per_second": 16.813,
+      "eval_steps_per_second": 4.203
+    }
+  ],
+  "minimum_loss_step_reference_only": 492,
+  "minimum_eval_loss_reference_only": 0.009978038258850574,
+  "recommended_adapter": null,
+  "selection_pending": "Generation-based ordinary and hard validation; loss alone does not select the recommendation.",
+  "last_adapter": "/home/autogpt/llama_factory3/LLaMA-Factory-main/saves/courtroom_qwen3vl8b_lora_1epoch_20261127_134210/model",
+  "environment": "/home/autogpt/venvs/courtroom_moe30_20261125",
+  "gpus": [
+    "GPU-1bf0d497-a350-260d-0e9a-0fc09af8e31e",
+    "GPU-8e72c4f6-6649-2162-8b7b-758557682909"
+  ],
+  "training_scope": "Dense 8B attention q/k/v/o LoRA rank 8; frozen vision and projector; no previous adapter resumed."
+}

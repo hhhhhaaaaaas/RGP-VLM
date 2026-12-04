@@ -1,0 +1,61 @@
+{
+  "model": "SimpleBaseline2D ResNet-50 COCO 256x192",
+  "file": "td-hm_res50_8xb64-210e_coco-256x192-04af38ce_20220923.pth",
+  "url": "https://download.openmmlab.com/mmpose/v1/body_2d_keypoint/topdown_heatmap/coco/td-hm_res50_8xb64-210e_coco-256x192-04af38ce_20220923.pth",
+  "sha256": "04af38cedaab219648333b3e3bf3040ce88ab7e5a613fcb85652c40188d13a95",
+  "bytes": 143443289,
+  "wheel": {
+    "url": "https://files.pythonhosted.org/packages/b2/45/de64ae7fd3a82948643c3df7aedee9544284fe690aae0a70e499ed76f053/mmpose-1.3.2-py2.py3-none-any.whl",
+    "sha256": "70a77b4e5fc96a9295012ab0505b975f192b22372b2f59e3110200c1462576b6"
+  },
+  "references": {
+    "mmpose/.mim/configs/body_2d_keypoint/topdown_heatmap/coco/td-hm_res50_8xb64-210e_coco-256x192.py": {
+      "local_name": "td-hm_res50_8xb64-210e_coco-256x192.py",
+      "sha256": "d02397812e759c76fd7e158647777f8e83e7cc2adf5ce72e4cbbfb783c9565a5"
+    },
+    "mmpose/codecs/msra_heatmap.py": {
+      "local_name": "msra_heatmap.py",
+      "sha256": "006362d603c1a86abd5d6fc83ce5676164af62970a4839f9789215d54965f7f7"
+    },
+    "mmpose/codecs/utils/post_processing.py": {
+      "local_name": "post_processing.py",
+      "sha256": "51d121bcb5a359ceda78848514b351120cdf50ba57ac310f59e43f8196cfea9f"
+    },
+    "mmpose/codecs/utils/refinement.py": {
+      "local_name": "refinement.py",
+      "sha256": "7868752e0dd383b5e072ada7b14ac5f455445349e9f5c6ba981a16585afbc2d9"
+    },
+    "mmpose/datasets/transforms/common_transforms.py": {
+      "local_name": "common_transforms.py",
+      "sha256": "a1596938bdee78c7e7be71c27f74224e8e4b1ea5c53d6b2537ab64c7d4010e4d"
+    },
+    "mmpose/datasets/transforms/topdown_transforms.py": {
+      "local_name": "topdown_transforms.py",
+      "sha256": "e7beb8e65ab4abb7f3d1b4c6edf09043c462fc330e9fb3560cf7eb519109cb05"
+    },
+    "mmpose/models/backbones/resnet.py": {
+      "local_name": "resnet.py",
+      "sha256": "5e5ac90a34f6cee9f9698abba8af26ee8568df426ce32d8af9df23d7400ab490"
+    },
+    "mmpose/models/heads/heatmap_heads/heatmap_head.py": {
+      "local_name": "heatmap_head.py",
+      "sha256": "f423d2c11139b8c1405ba2329bd503355ad3bc333ffb02566d2be066f7796dc8"
+    },
+    "mmpose-1.3.2.dist-info/LICENSE": {
+      "local_name": "LICENSE",
+      "sha256": "aa2c6f3408169b96e5547c875deb481c91502514c1885fa0acb4b596c8909cb9"
+    },
+    "mmpose-1.3.2.dist-info/LICENSES.md": {
+      "local_name": "LICENSES.md",
+      "sha256": "bc4b15244b0c91813cbbadc483325728a078edf13af1c158e0b01c5d4b23f0f0"
+    },
+    "mmpose/structures/bbox/transforms.py": {
+      "local_name": "bbox_transforms.py",
+      "sha256": "f08047f2672ae58c2428adc8a7c11b1557bed6bad052b834395577c5678692f0"
+    },
+    "mmpose/.mim/configs/body_2d_keypoint/topdown_heatmap/coco/resnet_coco.yml": {
+      "local_name": "resnet_coco.yml",
+      "sha256": "dbfc26e9e0e669bfb850d04d9540daabcd4188bff1c2e1377a2d17214e49fd6c"
+    }
+  }
+}

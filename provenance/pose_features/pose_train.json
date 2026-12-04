@@ -1,0 +1,11 @@
+{
+  "images": 3117,
+  "mean_visible_joints": 14.345524542829644,
+  "no_visible_joint_images": [],
+  "box": "full image, already person-centred",
+  "confidence_threshold": 0.3,
+  "missing_coordinates": 0,
+  "scores_retained": true,
+  "elapsed_seconds": 126.85515093803406,
+  "pretrained_url": "https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/onnx_sdk/rtmpose-m_simcc-body7_pt-body7_420e-256x192-e48f03d0_20230504.zip"
+}

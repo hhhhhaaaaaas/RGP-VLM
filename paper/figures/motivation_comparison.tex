@@ -1,0 +1,102 @@
+% 原创 TikZ 矢量示意图；不是实验截图，也不表示测得的精度差异。
+% 两条路线从同一示意庭审画面出发。K=3 仅用于解释连续帧确认。
+\begin{tikzpicture}[
+  x=1cm,y=1cm,
+  font=\sffamily\fontsize{8.5}{10.5}\selectfont,
+  flow/.style={-{Stealth[length=2mm]},draw=black!60,line width=.65pt},
+  panel/.style={draw=black!35,rounded corners=2pt,line width=.6pt},
+  skeleton/.style={draw=black!65,line width=1pt,line cap=round},
+  missing/.style={draw=black!40,dashed,line width=.65pt},
+  smalltext/.style={font=\sffamily\fontsize{7.5}{9}\selectfont,align=center}
+]
+\useasboundingbox (-.05,.1) rectangle (12.25,10.65);
+\definecolor{posefill}{RGB}{244,245,247}
+\definecolor{vlmfill}{RGB}{236,243,250}
+\definecolor{accent}{RGB}{38,87,132}
+
+% 共用输入：四分屏庭审的抽象示意，不使用真实人员图像。
+\node[align=center,font=\sffamily\bfseries\fontsize{9}{11}\selectfont]
+  at (6.1,10.4) {Same courtroom video input};
+\draw[panel,fill=black!3] (4.15,8.25) rectangle (8.05,10.1);
+\foreach \dx/\dy in {4.28/9.23,6.16/9.23,4.28/8.36,6.16/8.36}{
+  \begin{scope}[shift={(\dx,\dy)}]
+  \draw[draw=black!25,fill=white] (0,0) rectangle (1.76,.76);
+  \fill[black!50] (.88,.52) circle (.085);
+  \draw[skeleton] (.88,.43)--(.88,.2);
+  \draw[skeleton] (.88,.36)--(.65,.23) (.88,.36)--(1.12,.27);
+  \fill[black!12] (.12,.04) rectangle (1.64,.21);
+  \draw[black!35] (.12,.21)--(1.64,.21);
+  \end{scope}
+}
+\draw[accent,line width=1pt] (6.15,9.22) rectangle (7.93,10.0);
+\node[smalltext,anchor=west,text=black!65] at (8.18,9.18)
+  {Small people;\\desk occlusion};
+\draw[flow] (6.1,8.25)--(6.1,7.94)--(2.9,7.94)--(2.9,7.55);
+\draw[flow] (6.1,7.94)--(9.2,7.94)--(9.2,7.55);
+
+% 两列流程的底色与标题。
+\fill[posefill,rounded corners=3pt] (0,.35) rectangle (5.8,7.5);
+\fill[vlmfill,rounded corners=3pt] (6.3,.35) rectangle (12.1,7.5);
+\node[align=center,font=\sffamily\bfseries\fontsize{9}{11}\selectfont]
+  at (2.9,7.18) {(a) Pose-based route};
+\node[align=center,text=accent,font=\sffamily\bfseries\fontsize{9}{11}\selectfont]
+  at (9.2,7.18) {(b) RGP-VLM route};
+
+% 左列：三个时间点的骨架；虚线表示受遮挡影响的关节证据。
+\draw[panel,fill=white] (.25,4.95) rectangle (5.55,6.72);
+\node[align=center] at (2.9,6.48) {Pose estimation};
+\foreach \sx in {1.25,2.9,4.55}{
+  \begin{scope}[shift={(\sx,5.53)}]
+  \draw[skeleton] (0,.4) circle (.105);
+  \draw[skeleton] (0,.29)--(0,-.1);
+  \draw[skeleton] (0,.2)--(-.22,.05)--(-.26,.28);
+  \draw[skeleton] (0,.2)--(.23,.02);
+  \draw[missing] (0,-.1)--(-.19,-.32) (0,-.1)--(.2,-.32);
+  \fill[black!60] (0,.2) circle (.035);
+  \fill[black!60] (-.22,.05) circle (.035);
+  \end{scope}
+}
+\node[smalltext,text=black!65] at (2.9,5.12)
+  {Keypoint sequence; object appearance omitted};
+
+% 右列：人物局部图像保留可见外观与手持物体。
+\draw[panel,fill=white] (6.55,4.95) rectangle (11.85,6.72);
+\node[align=center] at (9.2,6.48) {Region and person extraction};
+\draw[draw=accent,fill=vlmfill] (6.9,5.18) rectangle (8.1,6.18);
+\fill[accent!55] (7.49,5.94) circle (.105);
+\draw[accent,line width=3pt,line cap=round] (7.49,5.8)--(7.49,5.43);
+\draw[accent,line width=1.5pt,line cap=round]
+  (7.49,5.72)--(7.75,5.55)--(7.88,5.78)
+  (7.49,5.72)--(7.18,5.48);
+\draw[draw=black!70,fill=black!30,rounded corners=.4pt]
+  (7.82,5.75) rectangle (7.93,5.96);
+\fill[black!12] (6.98,5.22) rectangle (8.02,5.4);
+\node[smalltext,text width=3.15cm] at (9.96,5.68)
+  {Person appearance and objects\\Task instruction\\Context view considered};
+
+\draw[flow] (2.9,4.95)--(2.9,4.55);
+\draw[flow] (9.2,4.95)--(9.2,4.55);
+\draw[panel,fill=white] (.25,3.42) rectangle (5.55,4.55);
+\node[align=center,text width=4.8cm] at (2.9,4.0)
+  {Skeleton action classifier\\[3pt]\textcolor{black!65}{Body geometry and motion}};
+\draw[panel,fill=white] (6.55,3.42) rectangle (11.85,4.55);
+\node[align=center,text width=4.8cm] at (9.2,4.0)
+  {Domain-adapted VLM\\[3pt]\textcolor{black!65}{Appearance, objects and context}};
+\draw[flow] (2.9,3.42)--(2.9,3.02);
+\draw[flow] (9.2,3.42)--(9.2,3.02);
+
+\draw[panel,fill=white] (.25,1.35) rectangle (5.55,3.02);
+\node[align=center,text width=4.7cm] at (2.9,2.38)
+  {Behavior prediction\\[5pt]\textcolor{black!65}{Temporal filtering can also\\be applied to this route}};
+\draw[panel,fill=white] (6.55,1.35) rectangle (11.85,3.02);
+\node[align=center] at (9.2,2.72) {Consecutive-frame confirmation};
+\node[smalltext,text=black!65] at (9.2,2.38) {Same person and same behavior; example $K=3$};
+\node[align=center] at (9.2,1.98) {$1\;0\;1\;\longrightarrow\;\text{wait}$};
+\node[align=center,text=accent] at (9.2,1.62)
+  {$1\;1\;1\;\longrightarrow\;\text{alert}$};
+
+\node[smalltext,text width=5.1cm,text=black!70] at (2.9,.76)
+  {Posture and motion cues;\\ambiguity when object evidence is needed};
+\node[smalltext,text width=5.1cm,text=accent] at (9.2,.76)
+  {Goal: preserve behavioral detail\\and confirm persistent predictions};
+\end{tikzpicture}

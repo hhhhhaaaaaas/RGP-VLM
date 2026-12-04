@@ -1,0 +1,86 @@
+{
+  "title": "ILLUSTRATIVE temporal confirmation simulation — NOT empirical video results",
+  "purpose": "A user-requested mock example for layout and mechanism discussion.",
+  "reference_model": "Qwen3-VL-30B-A3B-Instruct with the one-epoch LoRA adapter",
+  "reference_key": "30B_LoRA_1epoch",
+  "reference_source": "courtroom_behavior_benchmark/results/comparison/all_model_metrics.json",
+  "reference_dataset_type": "Independent still images; no temporal predictions are available.",
+  "new_vlm_inference_performed": false,
+  "real_video_evaluation_performed": false,
+  "simulation": {
+    "seed": 42,
+    "window_length_analyzed_frames": 8,
+    "assumed_sampling_interval_seconds": 1,
+    "positive_windows": 400,
+    "negative_windows": 757,
+    "assumed_positive_run_length_histogram": {
+      "0": 3,
+      "1": 6,
+      "2": 6,
+      "3": 13,
+      "4": 13,
+      "5": 120,
+      "6": 120,
+      "7": 119
+    },
+    "assumed_negative_run_length_histogram": {
+      "0": 718,
+      "1": 8,
+      "2": 7,
+      "3": 6,
+      "4": 6,
+      "5": 6,
+      "6": 6
+    },
+    "construction": "One contiguous positive-prediction run per symbolic window, with a random start. Ground truth is fixed within each window. Each window represents a separate hypothetical person sequence.",
+    "calibration": "K=1 reproduces the historical aggregate confusion matrix by construction. Persistence distributions are chosen assumptions, not estimates from that dataset."
+  },
+  "metrics": {
+    "accuracy": "(TP+TN)/(TP+TN+FP+FN)",
+    "fpr": "FP/(FP+TN); all negative windows in simulation, all negative records for the still-image reference",
+    "recall": "TP/(TP+FN)",
+    "delay": "(K-1)*sampling_interval; theoretical minimum from the first positive analyzed frame, excluding processing, scheduling, and onset-alignment delays"
+  },
+  "rows": [
+    {
+      "k": 1,
+      "condition": "Single-frame reference (K=1)",
+      "data_status": "Existing still-image aggregate reference; synthetic K=1 matches it by construction",
+      "tp": 397,
+      "tn": 718,
+      "fp": 39,
+      "fn": 3,
+      "accuracy_percent": 96.36992221261885,
+      "negative_window_fpr_percent": 5.1519154557463676,
+      "target_window_recall_percent": 99.25,
+      "minimum_added_confirmation_delay_seconds": 0
+    },
+    {
+      "k": 3,
+      "condition": "Consecutive confirmation (K=3)",
+      "data_status": "ASSUMED SYMBOLIC SIMULATION, NOT MEASURED VIDEO",
+      "tp": 385,
+      "tn": 733,
+      "fp": 24,
+      "fn": 15,
+      "accuracy_percent": 96.62921348314607,
+      "negative_window_fpr_percent": 3.1704095112285335,
+      "target_window_recall_percent": 96.25,
+      "minimum_added_confirmation_delay_seconds": 2
+    },
+    {
+      "k": 5,
+      "condition": "Consecutive confirmation (K=5)",
+      "data_status": "ASSUMED SYMBOLIC SIMULATION, NOT MEASURED VIDEO",
+      "tp": 359,
+      "tn": 745,
+      "fp": 12,
+      "fn": 41,
+      "accuracy_percent": 95.41918755401902,
+      "negative_window_fpr_percent": 1.5852047556142668,
+      "target_window_recall_percent": 89.75,
+      "minimum_added_confirmation_delay_seconds": 4
+    }
+  ],
+  "warning": "These assumptions do not establish real-world accuracy, event recall, false alerts per hour, or actual alert delay. Do not present the simulated rows as experiments on the 1,157 original test records."
+}

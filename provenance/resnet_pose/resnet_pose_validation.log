@@ -1,0 +1,15 @@
+{"stage": "resnet_pose_features", "cache": "resnet_pose_validation_probe.npz", "images": 8, "total": 8, "elapsed": 0.38707637786865234}
+{
+  "passed": true,
+  "official_checkpoint_loaded_strictly": true,
+  "frozen_pose_state_unchanged_after_inference": true,
+  "official_MSRA_decoder_parity": true,
+  "official_bbox_transform_parity": true,
+  "maximum_affine_error": 1.5258789147765128e-06,
+  "mlp_rng_unchanged_by_pose_extraction": true,
+  "features_shape": [
+    8,
+    51
+  ],
+  "reference_version": "MMPose 1.3.2"
+}

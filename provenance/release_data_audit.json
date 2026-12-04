@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "records": 7117,
+  "image_files": 4617,
+  "referenced_images": 4614,
+  "unreferenced_images": [
+    "images/train/09_未违规/synthetic_similar_normal_176.png",
+    "images/train/09_未违规/synthetic_similar_normal_208.png",
+    "images/train/09_未违规/synthetic_similar_normal_525.png"
+  ],
+  "cross_split_identical_content_hashes": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "prompt_variant_counts": {
+    "玩手机": 1,
+    "起身离席": 1,
+    "喝水": 2,
+    "激烈行为": 1,
+    "坐姿不端正": 1,
+    "打电话": 1,
+    "吸烟": 1,
+    "疑似瞌睡": 1
+  },
+  "original_prompts_retained_verbatim": true,
+  "all_image_task_pairs_unique_within_split": true
+}

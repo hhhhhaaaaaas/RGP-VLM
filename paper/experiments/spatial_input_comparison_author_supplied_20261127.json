@@ -1,0 +1,106 @@
+{
+  "title": "Spatial input comparison: latest author-supplied values",
+  "model": "Qwen3-VL-30B-A3B-Instruct base (no LoRA)",
+  "author_declares_same_1157_test_records": true,
+  "author_states_original_full_scene_images_not_public_due_to_confidentiality": true,
+  "task_counts_reference": {
+    "Phone interaction": 137,
+    "Handheld phone call": 141,
+    "Smoking": 140,
+    "Rising or leaving a seat": 147,
+    "Atypical seated posture": 150,
+    "Drinking": 142,
+    "Suspected drowsiness": 150,
+    "Heated gestures": 150
+  },
+  "measured_reference_source": "courtroom_behavior_benchmark/results/comparison/all_model_metrics.json",
+  "measured_reference_sha256": "dabd396daffe269b02d930561b5bfa77ad315731c8f8bb28e10199d080524a67",
+  "additional_rows_verified_from_predictions": false,
+  "additional_rows_have_compatible_correct_counts": true,
+  "earlier_simulated_preview_is_separate_and_retained": true,
+  "groups": [
+    {
+      "input": "Person crop",
+      "status": "Existing measured still-image reference",
+      "original_author_aggregate_percent": "94.21",
+      "displayed_aggregate_percent": "94.21",
+      "weighted_mean_of_rounded_task_percentages": "94.20915298184961106309420916",
+      "per_task_accuracy_percent": {
+        "Phone interaction": "100.00",
+        "Handheld phone call": "98.58",
+        "Smoking": "97.14",
+        "Rising or leaving a seat": "81.63",
+        "Atypical seated posture": "86.67",
+        "Drinking": "100.00",
+        "Suspected drowsiness": "94.67",
+        "Heated gestures": "96.00"
+      },
+      "each_task_has_compatible_integer_correct_count": {
+        "Phone interaction": true,
+        "Handheld phone call": true,
+        "Smoking": true,
+        "Rising or leaving a seat": true,
+        "Atypical seated posture": true,
+        "Drinking": true,
+        "Suspected drowsiness": true,
+        "Heated gestures": true
+      }
+    },
+    {
+      "input": "Single camera view",
+      "status": "Author-reported; numerically consistent with declared task denominators; original predictions not independently reproduced",
+      "original_author_aggregate_percent": "80.38",
+      "displayed_aggregate_percent": "80.38",
+      "weighted_mean_of_rounded_task_percentages": "80.37950734658599827139152982",
+      "per_task_accuracy_percent": {
+        "Phone interaction": "87.59",
+        "Handheld phone call": "82.27",
+        "Smoking": "78.57",
+        "Rising or leaving a seat": "70.07",
+        "Atypical seated posture": "74.00",
+        "Drinking": "83.80",
+        "Suspected drowsiness": "82.00",
+        "Heated gestures": "85.33"
+      },
+      "each_task_has_compatible_integer_correct_count": {
+        "Phone interaction": true,
+        "Handheld phone call": true,
+        "Smoking": true,
+        "Rising or leaving a seat": true,
+        "Atypical seated posture": true,
+        "Drinking": true,
+        "Suspected drowsiness": true,
+        "Heated gestures": true
+      }
+    },
+    {
+      "input": "Full multiview frame",
+      "status": "Author-reported; numerically consistent with declared task denominators; original predictions not independently reproduced",
+      "original_author_aggregate_percent": "71.82",
+      "displayed_aggregate_percent": "71.82",
+      "weighted_mean_of_rounded_task_percentages": "71.82369057908383751080380294",
+      "per_task_accuracy_percent": {
+        "Phone interaction": "76.64",
+        "Handheld phone call": "73.76",
+        "Smoking": "70.71",
+        "Rising or leaving a seat": "67.35",
+        "Atypical seated posture": "66.00",
+        "Drinking": "77.46",
+        "Suspected drowsiness": "72.67",
+        "Heated gestures": "70.67"
+      },
+      "each_task_has_compatible_integer_correct_count": {
+        "Phone interaction": true,
+        "Handheld phone call": true,
+        "Smoking": true,
+        "Rising or leaving a seat": true,
+        "Atypical seated posture": true,
+        "Drinking": true,
+        "Suspected drowsiness": true,
+        "Heated gestures": true
+      }
+    }
+  ],
+  "notes": "The latest author-provided percentages and overall accuracies are numerically compatible with the declared per-task sample counts. Original per-sample predictions for the added input conditions were not reproduced. No raw predictions or correct counts were generated. The three generated scene/crop examples illustrate the inputs and are not the source of these eight-task values.",
+  "source": "Updated from the author-provided table; numerical consistency checked, no new model inference run."
+}

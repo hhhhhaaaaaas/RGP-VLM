@@ -1,0 +1,46 @@
+{
+  "completed": true,
+  "splits": {
+    "train": "c5d59e808381f3025c98694590a592de5c4c669b8556f97b3cf7b5c30bc2fece",
+    "val": "378df1163337e422bdb2667f6847a341ef993db20d4e5d83c2242bf9f306af19",
+    "test": "b17afd132f217a327ffa434f595cb1b60204f2da6fed41785375ffeaf3b22848"
+  },
+  "source_hashes": {
+    "src/courtroom_bench/__init__.py": "42faf8a6f102f150c2fb20f711d7fd9bd3f6c8708b937e744e29fa0ad657eba3",
+    "src/courtroom_bench/pose.py": "9307f79e8aa08e72f750f5185ce5c2368872d7399e998889b7d8693ef5427c4e",
+    "src/courtroom_bench/data.py": "085109e63a484982eb139eef591c4b81f51decf67051c445f50603da4ed8e19e",
+    "src/courtroom_bench/metrics.py": "48225e19516c4f561870fcd10742c1dafbac9431bcfe2a24abb8870194255681",
+    "src/courtroom_bench/evaluate.py": "208c1a509996ce756eac5a6227516726671a12e590b0d4192b38a1da90dc4aba",
+    "src/courtroom_bench/train.py": "1e3c6fef5f014bff1cfa19012c3cdfff074ceb46c55a5c1da18cc244ca7f8314"
+  },
+  "selected_weights_on_server": {
+    "resnet50": {
+      "path": "/home/autogpt/courtroom_behavior_benchmark_20261127/results_selected/resnet50/best.pt",
+      "sha256": "2fd635bf467cbbcf89e698715957e5de9600167108e3dbd0d096fc40222410e4"
+    },
+    "convnext_tiny": {
+      "path": "/home/autogpt/courtroom_behavior_benchmark_20261127/results_selected/convnext_tiny/best.pt",
+      "sha256": "70b9d55de5683eefb3b4779f0d32281ab57f76bd5f7dae8f73914725deda0d3d"
+    },
+    "clip_linear": {
+      "path": "/home/autogpt/courtroom_behavior_benchmark_20261127/results_selected/clip_linear/best.pt",
+      "sha256": "19e4833512c6cc718d476b1d4462e28227246c5ba560847536ad4ca73abf707e"
+    },
+    "rtmpose_mlp": {
+      "path": "/home/autogpt/courtroom_behavior_benchmark_20261127/results_selected/rtmpose_mlp/best.pt",
+      "sha256": "fbf2d5578c4cb06acdd08fe294d9cf6b95c589d069297a3a60d6f5284b8afbb5"
+    }
+  },
+  "environment": {
+    "torch": "2.6.0",
+    "torchvision": "0.21.0",
+    "transformers": "4.57.1",
+    "numpy": "1.26.4",
+    "Pillow": "11.3.0",
+    "rtmlib": "0.0.16",
+    "onnxruntime": "1.20.1",
+    "open_clip_torch": "2.32.0",
+    "timm": "1.0.22"
+  },
+  "gpu_after": "0, GPU-9b1fea19-e1ec-d248-0d3a-c9efe7bbe0e7, 23747, 0\n1, GPU-96add22c-e023-0b91-c453-41e8b2b427a0, 16910, 0\n2, GPU-09882018-9d22-1388-5e24-9c6caabb183b, 17448, 0\n3, GPU-44d00740-ea48-20bc-b837-09d0169003db, 20012, 0\n4, GPU-1bf0d497-a350-260d-0e9a-0fc09af8e31e, 5, 0\n5, GPU-8e72c4f6-6649-2162-8b7b-758557682909, 5, 0\n6, GPU-fee415b6-49f7-df4a-82dd-e8aaad3aaff2, 43941, 0\n7, GPU-bca5d72b-fd7c-6101-6220-c13638c1a58f, 4, 0\n"
+}

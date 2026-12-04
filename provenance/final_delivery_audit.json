@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "independently_checked_predictions": 13416,
+  "test_predictions": 9256,
+  "models": 8,
+  "task_record_alignment_checked": true,
+  "metrics_recomputed_from_predictions": true,
+  "validation_checkpoint_and_recipe_selection_checked": true,
+  "test_records_per_model": 1157,
+  "local_weights_included": false,
+  "python_sources_parsed": 12,
+  "weight_files": 0,
+  "dataset_license": "owner decision pending",
+  "publicly_published": false,
+  "primary_baselines": [
+    "resnet50",
+    "resnet50_pose_mlp",
+    "clip_linear",
+    "rtmpose_mlp"
+  ],
+  "replaced_baseline": "convnext_tiny",
+  "pose_trainable_parameters": 15432,
+  "pose_model_frozen": true
+}

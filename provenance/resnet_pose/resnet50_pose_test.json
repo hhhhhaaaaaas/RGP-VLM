@@ -1,0 +1,23 @@
+{
+  "model": "SimpleBaseline ResNet-50",
+  "frozen": true,
+  "images": 807,
+  "mean_visible_joints": 13.401486988847584,
+  "no_visible_joint_images": [],
+  "box": "full image, already person-centred",
+  "bbox_padding": 1.25,
+  "input_width": 192,
+  "input_height": 256,
+  "heatmap_width": 48,
+  "heatmap_height": 64,
+  "flip_test": true,
+  "shift_heatmap": true,
+  "codec": "MSRAHeatmap, quarter-pixel refinement",
+  "confidence_threshold": 0.3,
+  "missing_coordinates": 0,
+  "scores_retained": true,
+  "elapsed_seconds": 2.172621488571167,
+  "pretrained_url": "https://download.openmmlab.com/mmpose/v1/body_2d_keypoint/topdown_heatmap/coco/td-hm_res50_8xb64-210e_coco-256x192-04af38ce_20220923.pth",
+  "pretrained_sha256": "04af38cedaab219648333b3e3bf3040ce88ab7e5a613fcb85652c40188d13a95",
+  "rgb_features_used_for_classification": false
+}

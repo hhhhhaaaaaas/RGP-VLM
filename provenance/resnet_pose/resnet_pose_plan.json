@@ -1,0 +1,28 @@
+{
+  "gpu_uuid": "GPU-1bf0d497-a350-260d-0e9a-0fc09af8e31e",
+  "model": "SimpleBaseline (ResNet-50) + MLP",
+  "checkpoint": "COCO pretrained 256x192, frozen",
+  "mlp": [
+    51,
+    128,
+    64,
+    8
+  ],
+  "max_epochs": 200,
+  "patience": 25,
+  "learning_rate": 0.001,
+  "weight_decay": 0.01,
+  "batch_size": 256,
+  "threshold": 0.5,
+  "seed": 42,
+  "selection": "validation mean task binary macro-F1, tie: validation BCE",
+  "split_sha256": {
+    "train": "c5d59e808381f3025c98694590a592de5c4c669b8556f97b3cf7b5c30bc2fece",
+    "val": "378df1163337e422bdb2667f6847a341ef993db20d4e5d83c2242bf9f306af19",
+    "test": "b17afd132f217a327ffa434f595cb1b60204f2da6fed41785375ffeaf3b22848"
+  },
+  "test_used_for_selection": false,
+  "replaces": "ConvNeXt-Tiny in primary comparison",
+  "weights_downloaded_to_local": false,
+  "created_unix": 1795769230.2321208
+}

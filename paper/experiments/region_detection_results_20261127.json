@@ -1,0 +1,60 @@
+{
+  "source": "C:\\Users\\dzl\\Desktop\\多模态庭审_项目\\区域检测.doc",
+  "source_sha256": "1a130d89dba0dadeca2e0fe925bc53a1fc9683175bd929d9fb04ee6ecc0e8092",
+  "model": "YOLO11x",
+  "split": "validation",
+  "images": 40,
+  "annotated_tiles": 228,
+  "source_metrics_transcribed_without_rerunning_detector": true,
+  "classification_accuracy_not_reported": true,
+  "results": [
+    {
+      "class_name": "Other view",
+      "validation_tiles": 124,
+      "precision_percent": "98.30",
+      "recall_percent": "92.20",
+      "map50_percent": "99.10",
+      "map50_95_percent": "98.40"
+    },
+    {
+      "class_name": "Judge and clerk view",
+      "validation_tiles": 58,
+      "precision_percent": "100.00",
+      "recall_percent": "99.40",
+      "map50_percent": "99.50",
+      "map50_95_percent": "99.10"
+    },
+    {
+      "class_name": "Suspect view",
+      "validation_tiles": 18,
+      "precision_percent": "87.00",
+      "recall_percent": "83.30",
+      "map50_percent": "91.90",
+      "map50_95_percent": "91.90"
+    },
+    {
+      "class_name": "Screen sharing",
+      "validation_tiles": 17,
+      "precision_percent": "98.50",
+      "recall_percent": "94.10",
+      "map50_percent": "99.20",
+      "map50_95_percent": "99.20"
+    },
+    {
+      "class_name": "No signal",
+      "validation_tiles": 11,
+      "precision_percent": "90.70",
+      "recall_percent": "100.00",
+      "map50_percent": "98.80",
+      "map50_95_percent": "96.80"
+    },
+    {
+      "class_name": "Overall",
+      "validation_tiles": 228,
+      "precision_percent": "94.88",
+      "recall_percent": "93.82",
+      "map50_percent": "97.69",
+      "map50_95_percent": "97.06"
+    }
+  ]
+}

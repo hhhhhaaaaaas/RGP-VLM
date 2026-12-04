@@ -1,0 +1,18 @@
+{
+  "selected": "uniform",
+  "candidates": {
+    "uniform": {
+      "folder": "/home/autogpt/courtroom_behavior_benchmark_20261127/results/convnext_tiny",
+      "score": 0.5994454660634128,
+      "val_loss": 1.3537000656127929,
+      "epoch": 1
+    },
+    "differential": {
+      "folder": "/home/autogpt/courtroom_behavior_benchmark_20261127/tuning/convnext_tiny",
+      "score": 0.5620884928457375,
+      "val_loss": 0.99405693090879,
+      "epoch": 1
+    }
+  },
+  "test_used_for_selection": false
+}

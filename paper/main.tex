@@ -1,0 +1,1180 @@
+% !TeX program = pdflatex
+% Neurocomputing 论文结构草稿，2026-11-18。
+% 已写入2026-11-27核验的四个基线与四组VLM主实验；未完成实验保留TBD。
+\documentclass[preprint,12pt]{elsarticle}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\graphicspath{{./}{figures/}}
+\usepackage{capt-of}
+\usepackage{svg}
+% 兼容 Overleaf 根目录中的 SVG 和本地 figures/ 目录中的 SVG。
+\svgpath{{./}{figures/}}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2em}
+\journal{Neurocomputing}
+\biboptions{numbers,sort&compress}
+\newcommand{\pending}{\textit{TBD}}
+\newcommand{\method}{RGP-VLM}
+\newcommand{\draftnote}[1]{\par\smallskip\noindent
+{\small\color{blue!55!black}\textbf{Drafting note.} #1}\par\smallskip}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\begin{document}
+\begin{frontmatter}
+% 暂定题目：RGP-VLM：融合区域引导与时序确认的庭审行为识别视觉语言框架
+\title{\method{}: A Region-Guided Vision--Language Framework
+with Temporal Confirmation for Courtroom Behavior Recognition}
+% Dong Zailin 与 Deng Jiaxin 为共同第一作者；Dong Zailin 仍为通讯作者。
+\author[aff1]{Dong Zailin\corref{cor1}\fnref{equal}}
+\ead{dongzailin@jiuqi.com.cn}
+\author[aff2]{Deng Jiaxin\fnref{equal}}
+\ead{623101967@qq.com}
+\author[aff2]{Liu Junyu}
+\ead{liujunyufate@163.com}
+% Muhammad Ayub Sabir 的邮箱按原稿暂用同一地址。
+\author[aff2]{Muhammad Ayub Sabir}
+\ead{dongzailin@jiuqi.com.cn}
+\cortext[cor1]{Corresponding author.}
+\fntext[equal]{These authors contributed equally to this work and share first authorship.}
+% 久其软件的英文单位署名按作者提供名称更新。
+\affiliation[aff1]{organization={Beijing Join-Cheer Software Co., Ltd.}}
+\affiliation[aff2]{organization={Beijing University of Technology}}
+% 摘要按“传统方法局限—引入 VLM 的动机—三个贡献的针对性”组织。
+% 数据和方法仍为拟议方案；待真实实验完成后补入主要结果与结论。
+\begin{abstract}
+Fine-grained courtroom behavior recognition requires understanding body
+posture, object appearance, and scene context. Conventional pose-based
+methods depend on keypoints that become unreliable under desk occlusion
+and small person sizes in composite views. Skeletal representations alone
+also provide limited evidence for distinguishing similar poses involving
+different objects or interactions. Vision--language models (VLMs) offer
+semantic interpretation of visual evidence, but general-purpose models
+require domain adaptation, and whole-frame inputs may overlook subtle
+person-level details. We propose three contributions to address these
+limitations. First, a courtroom visual--language dataset pairs behavior
+labels with textual descriptions, supporting domain fine-tuning and
+recognition of visually ambiguous actions. Second, a Region-Guided
+Person-centered Vision--Language framework (\method{}) localizes courtroom
+regions and individual people to preserve local details in person crops.
+Third, a consecutive-frame confirmation mechanism triggers an
+alert only when the same person exhibits the same target behavior over
+a specified number of consecutive analyzed frames, aiming to reduce
+transient false alarms from isolated predictions. Experimental validation
+will compare appearance-based, pose-based, and vision--language recognizers
+and separately ablate camera-tile guidance and consecutive-frame
+confirmation. Recognition performance,
+false alarms, alert delay, and inference cost will be assessed to guide
+practical courtroom deployment.
+\end{abstract}
+\begin{keyword}
+Courtroom video \sep Behavior understanding \sep Vision--language models
+\sep Person-centered recognition \sep Dataset and benchmark
+\end{keyword}
+\end{frontmatter}
+
+\noindent\textbf{Working status.}
+This manuscript is being prepared for \textit{Neurocomputing}. The eight-model
+still-image comparison reports measured results. Blue notes and
+\pending{} entries identify remaining work, including spatial verification
+and video-based temporal validation.
+
+% ==================== 1 引言 ====================
+\section{Introduction}\label{sec:introduction}
+\subsection{Background and motivation}
+% 引言正文为研究设计稿：不预先声称已完成采集、取得性能提升或规模化推广。
+Courtroom video inspection requires identifying the behavior of specific
+people within recordings that may contain several camera views. Relevant
+observations can involve posture, hand movements, interactions with objects,
+and changes in a person's presence at a seat. These observations are often
+brief or visually subtle, making repeated manual inspection demanding.
+An automated system can assist reviewers by locating candidate events and
+linking them to the person and source video. Its immediate objective is to
+provide observable evidence; whether an action violates a courtroom rule
+also depends on the person's role, the procedural stage, and any applicable
+permission or exception.
+
+% 图文同页：不使用独立浮动页 p；! 放宽浮动比例限制。
+\begin{figure}[!htb]
+\centering
+\includesvg[width=\linewidth,inkscapelatex=false]{motivation_comparison_compatible}
+\caption{Comparison of pose-based recognition and \method{}.
+Similar poses may involve different objects. The proposed route retains
+person and object appearance and applies consecutive-frame confirmation
+($K=3$, illustrative). Temporal filtering can also be added to pose-based
+methods.}
+\label{fig:motivation-comparison}
+\end{figure}
+
+Skeleton-based action recognition offers an established way to represent
+human movement through sequences of body joints. Graph-based methods, for
+example, model spatial relationships among joints and their temporal
+evolution~\cite{yan2018stgcn}. This representation is useful when body
+configuration and motion are informative. In courtroom recordings, however,
+people are often seated behind desks, and each person may occupy only a
+small part of a composite image. In such conditions, obtaining stable
+keypoints can be difficult. Even with accurate keypoints, a hand near the
+face may correspond to touching the face or interacting with a handheld
+object. Distinguishing these interpretations requires appearance and
+object evidence that a skeleton alone does not retain.
+
+Visual--language learning provides a complementary basis for relating
+visual content to semantic concepts~\cite{radford2021clip}. Generative
+vision--language models (VLMs) can further interpret image or video evidence
+under textual instructions~\cite{bai2025qwen25vl}. This motivates examining
+whether a VLM can support fine-grained courtroom behavior recognition when
+given suitable domain supervision and person-associated visual evidence.
+Figure~\ref{fig:motivation-comparison} illustrates the difference in available
+evidence between a skeleton-based route and the proposed VLM route.
+
+\subsection{Key challenges and research gaps}
+Using a general-purpose VLM does not by itself resolve the courtroom task.
+The first challenge is aligning broad visual knowledge with the intended
+behavior definitions. A fluent description may identify a person or an
+object without distinguishing the action relevant to inspection. Domain
+supervision must therefore connect behavior labels and textual descriptions
+to visible evidence, including visually similar actions and examples where
+the recording is insufficient for a decision. This requirement motivates
+a courtroom visual--language dataset designed for both adaptation and
+independent evaluation, rather than relying only on general image
+descriptions or broad action categories.
+
+The second challenge is organizing visual evidence at a useful scale.
+Whole-frame inference preserves layout and nearby objects, but details of
+a small person can receive limited representation under a finite input
+budget. Person cropping increases the relative size of those details and
+reduces unrelated content. It can also remove contextual cues, such as a
+desk-mounted device or the relationship between the person and surrounding
+equipment. Region guidance and person-centered inputs consequently need
+to be evaluated together with context-preserving alternatives. Cropping
+does not recover detail that was never recorded, and extra views or
+per-person calls can increase inference cost. These effects must be measured
+alongside recognition performance.
+
+The third challenge is converting uncertain predictions into useful alerts.
+An isolated positive prediction may arise from an ambiguous hand position,
+temporary occlusion, or an unstable interpretation of the scene. Immediate
+alerting can turn these short-lived predictions into review workload.
+Requiring consistent evidence across consecutive analyzed frames offers
+a practical persistence criterion, provided that the observations refer
+to the same person and behavior. Such a criterion can also delay detection
+or miss short events. Its usefulness therefore depends on the sampling
+rate and confirmation threshold, with false alarms, event recall, and
+alert delay considered jointly.
+
+The broader use of language models for surveillance analysis is already
+established. LAVAD, for example, combines visual descriptions with
+language-model reasoning for training-free video anomaly
+detection~\cite{zanella2024lavad}. The present study focuses on a more
+specific design question: how courtroom supervision, region-guided
+person evidence, and explicit temporal confirmation should be combined
+for reviewable behavior alerts. The proposed design requires comparisons
+that isolate these components, including pose-based and single-frame VLM
+baselines and a controlled comparison with single-frame triggering.
+
+\subsection{Overview and main contributions}
+We propose \method{} for person-centered courtroom behavior recognition.
+The framework first identifies courtroom regions and localizes individuals
+within them. It
+then organizes person-associated evidence for a domain-adapted VLM. A temporal
+confirmation stage accumulates consecutive positive predictions for the
+same person and target behavior. An alert is issued only when the required
+number of consecutive analyzed frames is reached. Observations from
+different people must not be combined, and a loss of valid association
+breaks the confirmation sequence.
+
+The study is organized around three contributions, each addressing a
+distinct requirement:
+\begin{enumerate}
+\item \textbf{Courtroom visual--language dataset.}
+We propose pairing courtroom images or clips with behavior labels and
+evidence-grounded textual descriptions. The dataset is intended to support
+domain fine-tuning and the assessment of ambiguous actions, addressing the
+need for supervision aligned with the target inspection task. Partitioning
+by recording session and holding out courtrooms where feasible support
+evaluation beyond neighboring frames and familiar backgrounds.
+
+\item \textbf{Region-guided person-centered VLM framework.}
+\method{} links courtroom region localization and person extraction to VLM
+behavior inference. This organization targets the limited representation
+of small people in composite views while retaining the association between
+each prediction and its source person. Full-frame input, person cropping
+without tile guidance, and person cropping after tile selection are
+compared under the same evaluation protocol.
+
+\item \textbf{Consecutive-frame confirmation for behavior alerts.}
+The proposed confirmation stage requires the same target behavior to appear
+for the same person in $K$ consecutive analyzed frames before an alert is
+triggered. It targets transient false alarms from isolated predictions.
+Its contribution is evaluated within the courtroom pipeline through
+comparison with single-frame decisions, including the effects on event
+recall and confirmation delay.
+\end{enumerate}
+
+The evaluation is designed to separate improvements due to domain
+fine-tuning, input organization, and temporal confirmation. It will compare
+image-only, pose-only, and VLM recognizers on the same held-out stills.
+Separate ablations assess tile-guided person detection on multiview frames
+and confirmation on identical per-frame predictions from video. This
+evidence is intended to guide practical deployment and
+identify conditions where human review or an insufficient-evidence outcome
+remains necessary.
+
+% ==================== 2 相关研究 ====================
+\section{Related Work}\label{sec:related}
+\subsection{Human pose estimation and skeleton-based action recognition}
+Human pose estimation localizes body joints, whereas skeleton-based action
+recognition uses their spatial configuration and temporal evolution to
+classify behavior. These are related but distinct tasks. The multi-person
+pose estimator introduced by Cao et al.~\cite{cao2017openpose} associates
+detected body parts through part affinity fields. HRNet~\cite{sun2019hrnet}
+maintains high-resolution representations and repeatedly exchanges
+information across resolution branches to support accurate keypoint
+localization. Such estimators provide a geometric representation that can
+be passed to a separate action-recognition model.
+
+For action recognition, ST-GCN~\cite{yan2018stgcn} models skeleton sequences
+as spatial--temporal graphs. The two-stream adaptive GCN
+(2s-AGCN)~\cite{shi2019agcn} learns graph connectivity and combines joint
+and bone information. PoseConv3D~\cite{duan2022posec3d} instead represents
+poses as three-dimensional heatmap volumes and applies convolutional
+modeling. Its reported robustness to pose noise and compatibility with
+other modalities show that pose-based recognition is not restricted to
+fixed joint graphs. These methods provide relevant baselines for behaviors
+whose body configuration or motion is discriminative.
+
+For courtroom inspection, the limitation of a skeleton-only input is the
+evidence it retains: similar joint configurations may accompany different
+handheld objects or person--object interactions. Small person regions and
+desk occlusion can also make pose extraction difficult. This motivates
+evaluating appearance-based evidence alongside geometric representations,
+rather than assuming that every pose-based method fails under occlusion.
+Temporal consistency is also an established research topic. For example,
+MS-TCN~\cite{farha2019mstcn} refines frame-wise action predictions through
+multiple temporal convolutional stages and a smoothing loss. Its learned
+temporal segmentation differs from a consecutive-positive confirmation
+rule and provides a complementary formulation of temporal consistency.
+For online inspection, a further distinction is whether temporal processing
+requires future frames unavailable at the time of a prediction.
+
+\subsection{Vision--language models and region-level behavior understanding}
+Vision--language learning offers access to appearance and semantic evidence
+beyond body joints. CLIP~\cite{radford2021clip} learns aligned image and text
+representations through contrastive supervision, supporting comparisons
+between visual inputs and textual concepts. It is a representation-learning
+model rather than an instruction-following text generator.
+BLIP-2~\cite{li2023blip2} bridges frozen image encoders and large language
+models using a lightweight querying transformer. LLaVA~\cite{liu2023llava}
+connects a vision encoder to a language model and uses visual instruction
+tuning to support instruction-conditioned responses. These developments
+provide a basis for expressing courtroom behavior categories through
+textual instructions and adapting models with visual--language examples.
+
+More recent models extend the visual inputs and spatial capabilities
+available for such tasks. Qwen2.5-VL~\cite{bai2025qwen25vl} supports dynamic
+resolution processing, object localization, and video understanding with
+temporal information. These capabilities make it a relevant candidate for
+courtroom behavior analysis, but they do not establish recognition accuracy
+for the target domain without task-specific evaluation. In particular,
+the visibility of a small handheld object depends on the source recording
+and the visual evidence supplied to the model.
+
+Region-level multimodal understanding also has direct precedents.
+Ferret~\cite{you2023ferret} combines discrete spatial coordinates with
+continuous visual features to support region referring and grounding.
+Such models learn explicit links between spatial references and visual
+features. The present framework examines
+how courtroom-region localization, person extraction, and domain
+supervision should be organized for person-associated behavior recognition.
+The evaluation compares whole-frame and crop-only inputs,
+including the context lost during cropping and the additional cost of
+per-person inference.
+
+For surveillance understanding, LAVAD~\cite{zanella2024lavad} generates frame
+descriptions with VLMs and uses language-model reasoning for temporal
+aggregation and anomaly scoring, followed by cross-modal refinement.
+Its training-free anomaly-detection setting differs from supervised,
+person-associated recognition of specified courtroom behaviors.
+Nevertheless, it is relevant prior work on combining visual evidence,
+language reasoning, and temporal analysis. Our consecutive-frame stage
+is an explicit alert-confirmation policy whose effect on false alerts,
+event recall, and delay requires separate evaluation.
+
+\subsection{Action recognition datasets and visual--language supervision}
+Existing datasets offer complementary resources for learning actions,
+person localization, and language associations. NTU RGB+D~\cite{shahroudy2016ntu}
+provides RGB, depth, and skeleton data for human activity analysis, with
+cross-subject and cross-view evaluation protocols. NTU RGB+D
+120~\cite{liu2020ntu120} expands the action vocabulary and participant
+diversity. These benchmarks support evaluating geometric and multimodal
+action representations, but their acquisition conditions and supervision
+are not tailored to composite courtroom recordings and inspection-specific
+behavior descriptions.
+
+Charades~\cite{sigurdsson2016charades} contains everyday activities recorded
+in homes, with free-text descriptions, action labels, temporal intervals,
+and interacted-object annotations. It therefore provides an important
+precedent for combining action supervision with language and object
+information. AVA~\cite{gu2018ava} annotates atomic actions on individual
+people in movie clips, with spatial--temporal localization and multiple
+labels per person. It is particularly relevant to person-associated
+recognition. Together, these datasets provide precedents for language
+supervision, object-aware annotation, and person-associated action labels
+outside the courtroom domain.
+
+UCF-Crime~\cite{sultani2018ucfcrime} focuses on long, untrimmed surveillance
+videos and supports learning anomaly detection with video-level training
+labels. Its surveillance setting is relevant, while anomaly localization
+differs from determining a specified behavior for a particular courtroom
+participant. The proposed dataset consequently targets courtroom imagery,
+explicit behavior definitions, and evidence-grounded textual supervision,
+including visually similar actions and examples that lack sufficient
+evidence for a decision. The study examines dataset coverage, annotation
+quality, and usefulness for domain adaptation. Session-disjoint partitions
+and held-out courtrooms, where available, are intended to assess transfer
+beyond neighboring frames and familiar backgrounds.
+
+% ==================== 3 数据集 ====================
+\section{Courtroom Behavior Dataset and Benchmark}\label{sec:dataset}
+\subsection{Data sources and collection}
+The current benchmark uses synthetic courtroom still images for eight
+binary behavior tasks. An evaluation
+record pairs an image with one task instruction and one binary response. A
+single image can therefore contribute to several tasks, and the number of
+records is not the number of distinct images. The benchmark labels
+``non-compliant'' and ``compliant'' refer to the target behavior as defined
+by the task prompt. They do not establish violations in an actual hearing.
+
+\subsection{Behavior categories and sample distribution}
+\noindent\begin{minipage}{\linewidth}
+Table~\ref{tab:dataset} gives the allocation of training records by task.
+Each task uses 300 target-behavior images and samples 300 ordinary comparison
+images without replacement from the same pool of 600 non-target images.
+A comparison image can be reused across tasks. Six tasks additionally
+receive 20 task-specific hard negatives each; handheld calls and drinking
+do not receive these additional training examples.
+Figure~\ref{fig:dataset-examples} illustrates the eight target behaviors.
+\par\medskip
+\centering
+\captionof{table}{Training records by behavior task. Counts include
+comparison images reused across different task prompts.}
+\label{tab:dataset}
+\small
+\begin{tabularx}{\linewidth}{@{}lYrrr@{}}
+\toprule
+ID & Behavior category & Non-compliant & Compliant & Total\\
+\midrule
+B1 & Phone interaction & 300 & 320 & 620\\
+B2 & Handheld phone call & 300 & 300 & 600\\
+B3 & Smoking & 300 & 320 & 620\\
+B4 & Rising or leaving a seat & 300 & 320 & 620\\
+B5 & Atypical seated posture & 300 & 320 & 620\\
+B6 & Drinking & 300 & 300 & 600\\
+B7 & Suspected drowsiness & 300 & 320 & 620\\
+B8 & Heated gestures & 300 & 320 & 620\\
+\midrule
+\multicolumn{2}{@{}l}{Total task records} & 2,400 & 2,520 & 4,920\\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{dataset_examples.png}
+\caption{Selected synthetic stills from the current courtroom behavior
+inventory, with ten examples per row. Matching scenes in B1 and B2 contrast
+looking at a phone with holding it to the ear. B4 depicts rising or turning
+near a seat, not confirmed departures; B7 depicts apparent drowsiness, not
+confirmed sleep. The examples illustrate visual cues rather than adjudicated
+violations.}
+\label{fig:dataset-examples}
+\end{figure}
+
+\subsection{Annotation and comparison samples}
+The proposed annotation unit is a person in an image or clip. For each
+person, the schema will record location, applicable behavior labels,
+the compliance label, visibility, and a short description of supporting
+cues, such as ``phone held to the right ear.'' In multi-person images, each
+observation will identify its source person, while the image is counted
+only once in the inventory. Clearly absent, not visible, and ambiguous
+evidence will be recorded separately; an unassessable image will not be
+treated as compliant merely because the target behavior is not visible.
+
+Operational criteria will connect each label to visible evidence. Phone
+interaction requires looking at or using a visible phone screen, whereas
+a handheld call requires a visible phone held to the ear. A hand near the
+face alone is insufficient. The smoking prompt requires a recognizable
+cigarette or electronic cigarette with a corresponding use-related action,
+including holding it between the fingers, holding it at the lips, or moving
+it toward the mouth. Visible smoke is not required, and smoke or a hand
+near the face alone is insufficient. Drinking requires a visible drinking
+relationship: a cup or bottle at or tilted toward the mouth, or the mouth
+engaging a straw connected to a beverage container. Partial hand or arm
+occlusion is permitted when this relationship remains assessable. Merely
+holding a container near a person is insufficient.
+Rising cues include bracing to stand or turning away from the seat.
+Atypical seated posture includes slouching, reclining, supporting the head
+with a hand, or leaning onto the desk. Suspected drowsiness requires closed
+eyes with a drooping or supported head and must be distinguished from
+blinking or reading. Heated gestures include forceful pointing, raised
+fists, or confrontational movements beyond ordinary speaking gestures.
+Actual seat departure and sustained drowsiness require video evidence;
+a still cannot establish duration, speech content, or confirmed sleep.
+
+Comparison images depict non-target activity. Examples of visually similar
+alternatives include touching an ear without a phone, holding a pen near
+the face, and holding a cup without drinking. The current training labels
+were generated from the source folders and do not constitute an independent
+per-image annotation audit. The separately generated evaluation stills
+were visually checked against their intended categories. Counts of
+individual posture variants require additional annotation.
+
+\subsection{Benchmark partitions and access}
+\label{sec:dataset-splits}
+The benchmark uses separate training, validation, and test image pools.
+Table~\ref{tab:dataset-splits} distinguishes task records from the distinct
+images they reference. Validation and test each contain 50 images of
+each of the eight target behaviors plus 50 comparison images shared by
+all tasks in that split. Each evaluation task has 50 target and 50
+ordinary comparison records. The expanded validation split adds 30
+task-specific hard negatives per behavior, for 240 additional records.
+The test split adds 357 hard negatives, with 37, 41, 40, 47, 50, 42, 50,
+and 50 records for B1--B8, respectively. These examples resemble the queried
+behavior while lacking its required evidence. A hard-negative label applies
+only to its annotated task; it is not expanded into eight negative labels.
+
+\noindent\begin{minipage}{\linewidth}
+\centering
+\captionof{table}{Behavior dataset partitions used for training,
+checkpoint selection, and the main test comparison. Positive and negative
+counts refer to task records; images are counted once within each split.}
+\label{tab:dataset-splits}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}Yrrrrr@{}}
+\toprule
+Partition & Positive & Ordinary neg. & Hard neg. & Total & Images\\
+\midrule
+Training & 2,400 & 2,400 & 120 & 4,920 & 3,117\\
+Validation & 400 & 400 & 240 & 1,040 & 690\\
+Test & 400 & 400 & 357 & 1,157 & 807\\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+{\fontsize{8}{10}\selectfont\raggedright
+\textit{Note.} Total includes positive records and both negative groups.
+Comparison images can be queried under several task prompts, so record
+counts exceed the numbers of distinct images. The separate temporal
+evaluation contains 579 labeled samples (Section~\ref{sec:temporal-evaluation}).
+\par}
+\end{minipage}\par\medskip
+
+The ordinary training records reference 2,400 target-behavior images and
+597 of the 600 comparison images; the 120 training hard negatives bring
+the referenced training inventory to 3,117 distinct images. Validation
+contains 400 target records and 640 negative records, while test contains
+400 target records and 757 negative records. Each has 400 ordinary negative
+records obtained by querying the same 50 comparison images across all eight
+tasks. The validation and test images were generated
+separately rather than derived by cropping or augmenting training images.
+The referenced files have no exact byte-level duplicates across splits.
+This check does not establish independence of scene templates or near
+duplicates. Reused images and any identified same-source groups must be
+kept together in subsequent resampling or revisions of the partitions.
+
+Validation is used for checkpoint, prompt, and threshold selection; the
+test set is reserved for the frozen protocol. These still-image partitions
+measure recognition on synthetic scenes. Camera-tile routing needs a
+separate target-annotated multiview set, and event recall, false alerts per
+hour, and alert delay require timestamped held-out video with person-linked
+event annotations.
+
+The dataset version, annotation schema, source-group identifiers, and split
+manifest will accompany any confirmed data access arrangement. Access and
+redistribution will be determined after source permissions and privacy
+requirements are verified; a public release is not assumed at this stage.
+
+% ==================== 4 方法 ====================
+\section{\method{} Recognition Framework}
+\label{sec:method}
+\subsection{Overview}
+\method{} is a region-guided, person-centered vision--language framework.
+Its input is an ordered sequence of multiview courtroom images
+$X_1,\ldots,X_T$, where each $X_t$ is a full composite frame and $t$ indexes
+the analyzed frames. As shown in Fig.~\ref{fig:rgp-vlm-workflow}, the framework
+first locates camera tiles in the composite image, selects one camera, and
+extracts its view across consecutive frames. Person detection then runs
+within the selected view. The VLM receives one person crop and one
+behavior-specific prompt per call; it does not receive the multiview
+sequence as a single input. A separate temporal stage uses the per-frame
+predictions to decide when to issue a person-associated alert.
+
+\begin{figure}[!htb]
+\centering
+\includesvg[width=\linewidth,inkscapelatex=false]{rgp_vlm_workflow_v8}
+\caption{Workflow of \method{}. The detector labels complete camera tiles,
+and the gold outline marks the selected upper-right \texttt{judge\_clerk}
+view. The cyan box at frame $t$ identifies the person crop. The phone,
+smoking, and drinking cards illustrate distinct prompts for one shared VLM;
+they are not simultaneous observations. The phone example is followed
+through consecutive-frame confirmation ($K=3$ for illustration).
+The staged views and predictions are schematic, not evaluation results.}
+\label{fig:rgp-vlm-workflow}
+\end{figure}
+
+\subsection{Camera tile detection and selection}
+Here, a \emph{region} is the footprint of a complete camera tile in the
+courtroom image, not a person box or a seat-level region. We train a
+separate YOLO11x detector~\cite{jocher2024yolo11} on full courtroom images,
+using a normalized bounding box and a view-class label for each tile. The
+five classes are other view (0), judge and clerk view (1), suspect view (2),
+screen sharing (3), and no signal (4). At inference, each tile detection
+provides a box in composite-image coordinates, a class, and a confidence
+score. Training settings and validation results are reported in
+Section~\ref{sec:tile-validation}.
+
+The workflow selects a camera by both class and its position in the
+configured layout. For example, in Fig.~\ref{fig:rgp-vlm-workflow}, the large
+left tile and the upper-right tile both have the \texttt{judge\_clerk}
+label. Only the upper-right tile is selected; sharing a class does not make
+these views interchangeable. The label describes the view, not the role
+or identity of any person in it. Screen-sharing and no-signal tiles do
+not enter the person-recognition path.
+
+Let $r_t$ be the selected camera's rectangle in frame $X_t$. Cropping it
+produces the camera image $R_t=\operatorname{Crop}(X_t,r_t)$. This operation
+extracts the same camera from each analyzed frame in timestamp order, so
+all images in the resulting sequence refer to one view. Tile bounds may
+be reused while the layout remains stable. If the layout changes or the
+configured camera cannot be located unambiguously, the workflow interrupts
+the sequence rather than substituting another tile or carrying evidence
+across the interruption.
+
+\subsection{Person localization and evidence extraction}
+For person localization, the framework uses the publicly available
+COCO-pretrained Ultralytics YOLO11x detection checkpoint
+(\texttt{yolo11x.pt})~\cite{jocher2024yolo11}, retaining only detections of
+the \texttt{person} class. This checkpoint is separate from the custom
+tile-detector weights. It processes the selected view $R_t$ and returns
+person boxes in camera-local image coordinates. For person $i$ with box
+$b_{i,t}$, the evidence image is
+\begin{equation}
+C_{i,t} = \operatorname{Crop}\!\left(R_t,
+\operatorname{Clip}_{R_t}\!\left(\operatorname{Expand}(b_{i,t})\right)\right).
+\label{eq:crop}
+\end{equation}
+An optional margin preserves nearby evidence, such as a phone held to the
+ear; clipping keeps the crop inside the selected tile. The blue-green box
+and enlarged crop in Fig.~\ref{fig:rgp-vlm-workflow} refer to the same frame.
+The tile offset maps the person box back to the composite image for review.
+Cropping reduces the share of the model input occupied by other people and
+views, but it cannot recover details absent from the original image.
+
+The identifier $i$ denotes a within-camera association across analyzed
+frames, not a named identity. Evidence is accumulated only while successive
+detections can be assigned reliably to that same person. A missed detection,
+uncertain association, or crop in which the relevant body part or object
+cannot be assessed does not supply a positive observation.
+
+\subsection{Shared VLM with behavior-specific prompts}
+The behavior modules share one VLM checkpoint $f_\theta$. They differ in
+their prompts $q_c$, which are configured separately for each behavior $c$
+and follow the corresponding training instructions. The input to each call
+is $(C_{i,t},q_c)$. For instance, a handheld-call prompt asks whether a
+visible phone is held to the target person's ear, rather than treating any
+hand near the face as a call. Smoking and drinking use their own visual
+criteria, following the annotation definitions in Section~\ref{sec:dataset}.
+The prompts and their examples do not imply that those behaviors co-occur.
+
+For temporal aggregation, the response is interpreted as present, absent,
+or unassessable for the queried behavior. The last outcome covers uncertain
+or insufficient visual evidence and is not a compliant label. For domain
+adaptation, the training items pair person-associated evidence with the
+task-specific instruction and its verified response. Pooling these items
+across behaviors supports a single shared checkpoint rather than one set
+of weights per behavior. The final experimental configuration must report
+the exact prompts, checkpoint, adaptation settings, and response mapping.
+The illustrated workflow uses crop-only inference.
+\subsection{Consecutive-frame confirmation of behavior alerts}
+\label{sec:confirmation}
+To avoid issuing an alert on an isolated positive prediction, the temporal
+stage maintains a run length $s_{i,c,t}$ for each person--behavior pair.
+Let $z_{i,c,t}=1$ denote a valid positive response, and let $d_{i,t}=1$
+indicate that frames $t-1$ and $t$ belong to the same uninterrupted camera
+and person sequence, with a timestamp gap within the configured tolerance.
+With the previous run initialized to zero for a new track, the update is
+\begin{equation}
+s_{i,c,t} =
+\begin{cases}
+  s_{i,c,t-1}+1, & z_{i,c,t}=1\ \text{and}\ d_{i,t}=1,\\
+  1, & z_{i,c,t}=1\ \text{and}\ d_{i,t}=0,\\
+  0, & \text{otherwise}.
+\end{cases}
+\label{eq:confirmation}
+\end{equation}
+A negative or unassessable frame resets the run without changing the
+original response label. An alert is first issued when $s_{i,c,t}=K$;
+it records the selected camera, the person identifier, the behavior, and
+the timestamps and crops of the confirming sequence. The setting $K=1$
+recovers frame-level confirmation. At regular analyzed-frame spacing
+$\Delta t$, the rule adds $(K-1)\Delta t$ between the first positive frame
+and the confirming frame, excluding inference and scheduling latency.
+Larger $K$ can suppress brief false positives but can also miss short
+behaviors. Persistence confirms a predicted behavior, not a rule
+violation; the attached evidence remains available for human review.
+
+\subsection{Complexity and inference budget}
+For $P_t$ assessable person crops and $Q$ enabled behavior prompts, a frame
+can require up to $P_tQ$ VLM calls even though all calls share one checkpoint.
+Temporal aggregation uses one counter per active person--behavior pair.
+The end-to-end budget must include frame sampling, tile and person
+detection, cropping, and VLM inference. A smaller field of view does not by
+itself guarantee lower runtime because both input resolution and call count
+affect cost. Comparisons in Section~\ref{sec:experiments} therefore account
+for the full pipeline as well as confirmation delay.
+
+% ==================== 5 实验 ====================
+\section{Experiments}\label{sec:experiments}
+\subsection{Experimental setup and reproducibility}
+The evaluation separates still-image recognition, camera-tile validation,
+matched multiview ablations, and consecutive-frame confirmation. The
+still-image training, expanded validation, and test partitions contain
+4,920, 1,040, and 1,157 task records, respectively
+(Table~\ref{tab:dataset-splits}). The main recognition comparison and the
+spatial-input comparison use the 1,157-record test partition. The temporal
+comparison in Section~\ref{sec:temporal-evaluation} uses a separate
+579-sample evaluation, with one label per image group. The preliminary
+camera-tile study in Section~\ref{sec:tile-validation} uses 454 training
+images and 40 validation images, with annotated camera tiles as detection
+targets.
+
+\subsubsection{Models and domain adaptation}
+The completed comparison includes four recognition baselines and four VLM
+configurations. The VLM configurations use Qwen3-VL-8B-Instruct and
+Qwen3-VL-30B-A3B-Instruct, each before and after LoRA adaptation. The latter
+is a mixture-of-experts model, whereas the 8B model is dense; their
+comparison therefore changes architecture as well as parameter count.
+Within each pair, the base checkpoint, task-specific Chinese prompts,
+input images, and binary output schema are identical. One shared adapter
+is trained jointly on the eight tasks, with one image--instruction pair
+per record and one binary answer. Only the label for the queried task is
+supervised.
+
+Both adaptation runs start from their respective base models and use the
+same 4,920 training records: 2,400 positive records, 2,400 ordinary negative
+records, and 120 task-specific hard negatives. These records reference
+3,117 distinct images. Each task contributes 300 positive and 300 ordinary
+negative records; B1, B3, B4, B5, B7, and B8 each add 20 hard negatives,
+giving 620 records per task, while B2 and B6 have 600 each. We use
+LoRA rank 8, alpha 16, and zero dropout on the attention query,
+key, value, and output projections. Vision encoders, multimodal projectors,
+and other base-model parameters are frozen. Training uses AdamW, an initial
+learning rate of $10^{-4}$, cosine decay, a warm-up ratio of 0.05, an
+effective batch size of 8, a sequence cutoff of 2,048 tokens, bfloat16,
+gradient checkpointing, and random seed 42. Each run completes one epoch
+and 615 optimizer updates, saving checkpoints at steps 123, 246, 369, 492,
+and 615. These are single-seed runs.
+
+Training uses two NVIDIA RTX A6000 GPUs with 48 GB memory each. The 8B run
+uses distributed data parallelism, a per-GPU microbatch of 2, and gradient
+accumulation over 2 steps. The 30B-A3B run uses DeepSpeed ZeRO-3, a per-GPU
+microbatch of 1, and accumulation over 4 steps. The software versions are
+PyTorch 2.6.0 with CUDA 12.4, Transformers 4.57.1, and PEFT 0.17.1.
+
+\subsubsection{Validation-based checkpoint selection}
+The 8B run computes validation loss on all 1,040 expanded validation
+records at each scheduled checkpoint. This split contains 400 positive,
+400 ordinary negative, and 240 task-specific hard-negative records,
+referencing 690 distinct images. Each task has 50 positive, 50 ordinary
+negative, and 30 hard-negative records, totaling 130 records. The earlier
+30B-A3B training run computed loss on the 800 ordinary validation records
+(400 positive and 400 negative, referencing 450 images). All five of its
+checkpoints were subsequently evaluated by generation on the same expanded
+1,040-record validation set used for 8B selection. Thus, training-time
+validation-loss sample counts differ, while generation-based checkpoint
+selection uses the same 1,040 records for both models. Validation hard
+negatives are not added to training.
+
+For each model, the final step-615 checkpoint supplies a reference recall.
+A candidate checkpoint must produce valid JSON on every validation record
+and detect at least as many target examples as that reference, both overall
+and separately for every task. Among eligible candidates, selection
+minimizes the number of hard-negative false positives, then the largest
+per-task hard-negative false-positive count, then ordinary false positives.
+Further ties are resolved by higher pooled binary macro-F1 and then an
+earlier step. This rule was fixed before checkpoint-generation evaluation;
+it prioritizes preserving the final checkpoint's recall rather than
+maximizing accuracy alone. The selected checkpoints are step 615 for 8B
+and step 492 for 30B-A3B. Test predictions do not enter this selection.
+
+\subsubsection{Recognition baseline protocol}
+Four baselines use the same training, validation, and test partitions as
+the VLMs. ResNet-50~\cite{he2016resnet} is initialized with ImageNet-1K V2
+weights and fine-tuned as an RGB classifier. CLIP~\cite{radford2021clip}
+uses a frozen ViT-B/32 image encoder and a learned $512\to8$ linear head.
+The pose baselines freeze a COCO-pretrained SimpleBaseline with a ResNet-50
+backbone and an RTMPose-m model, respectively. Each extracts 17 joints
+from a full-image person box; normalized $(x,y,\mathrm{confidence})$
+features form a 51-dimensional input to the same
+$51\to128\to64\to8$ MLP with ReLU and dropout 0.3. Low-confidence joint
+coordinates are set to zero, with confidence retained. No pose-estimation
+failures are removed from the denominator. These are single-image pose
+classifiers; the pose extractors are not fine-tuned.
+
+All baseline heads produce eight binary logits. Binary cross-entropy is
+computed only for the queried task; unannotated tasks are masked rather
+than assigned negative labels. RGB and CLIP inputs preserve the full image
+with proportional resizing and padding to $224\times224$. The pose models
+use their pretrained $256\times192$ input specification. Training uses
+AdamW, weight decay 0.01, cosine decay, and seed 42. The selected RGB recipe
+uses learning rates $10^{-5}$ for the backbone and $10^{-3}$ for its head;
+linear and MLP heads use $10^{-3}$. A fixed threshold of 0.5 is used.
+Validation is performed after each epoch, selecting the highest mean
+eight-task binary macro-F1 and then the lowest validation loss. Selected
+epochs are 9, 78, 42, and 43 for RGB ResNet-50, ResNet-50 pose plus MLP,
+CLIP, and RTMPose plus MLP, respectively. Test records do not enter
+selection. This validation rule differs from the recall-preserving VLM
+rule; the comparison does not match training budgets or selection policies.
+
+\subsubsection{Common test set and VLM inference protocol}
+All eight configurations are evaluated on the same 1,157 test records,
+referencing 807 distinct images. The split contains 400 positive records
+and 757 negative records, comprising 400 ordinary negatives and 357
+task-specific hard negatives. Each task contributes 50 positive and 50
+ordinary negative records; adding its hard negatives gives task totals of
+137, 141, 140, 147, 150, 142, 150, and 150 for B1--B8, respectively.
+These counts also apply to the spatial-input comparison in
+Table~\ref{tab:tile-ablation}. The 579-sample temporal evaluation is
+reported separately in Section~\ref{sec:temporal-evaluation}.
+
+Stored images
+have each side between 180 and 384 pixels and an aspect ratio no greater
+than 2, after proportional resizing and padding. The native multimodal
+processor is used with a maximum image-pixel budget of 589,824. We retain
+the non-thinking Qwen3-VL template, task prompts, and a JSON response with
+one binary field. Inference uses bfloat16, scaled dot-product attention,
+greedy decoding, one beam, at most 64 new tokens, and repetition penalty 1.
+The model's default sampling fallback is explicitly disabled. PEFT adapters
+remain unmerged, so the base and adapted versions use the same underlying
+base weights. Batched inference uses batches of 8 after a 16-example
+single-image/batch prediction check, with a fallback to batch size 1 if
+predicted labels disagree. Predictions and errors are retained per record.
+
+\subsection{Evaluation metrics}
+For each task, the visible target behavior is the positive class. Class-wise
+accuracy here means accuracy within one behavior-detection task, including
+both its target and non-target records; it is distinct from positive-class
+recall. Let $N_c$ be the number of test records for task $c$. We report
+\begin{equation}
+\operatorname{Acc}_c = \frac{\operatorname{TP}_c+\operatorname{TN}_c}{N_c},
+\qquad
+\operatorname{Acc}_{\mathrm{all}} =
+\frac{\sum_{c=1}^{8}(\operatorname{TP}_c+\operatorname{TN}_c)}
+     {\sum_{c=1}^{8}N_c}.
+\label{eq:accuracy}
+\end{equation}
+Because tasks have different numbers of hard negatives, pooled overall
+accuracy weights them by $N_c$. The accompanying numerical records also
+retain the unweighted mean task accuracy,
+$\frac{1}{8}\sum_c\operatorname{Acc}_c$; the main table reports pooled
+overall accuracy. Each task's accuracy includes its ordinary and hard
+negative records.
+
+The main comparison additionally reports pooled positive-class precision
+and recall, and binary macro-F1, defined as the arithmetic mean of the
+positive- and negative-class F1 scores after pooling all task records.
+This differs from averaging the eight target-class F1 scores. Missing or malformed JSON
+counts as an error in accuracy and as a miss for positive-class recall;
+it is never mapped to a compliant answer. All four VLM runs produced
+valid JSON on every test record. Where uncertainty intervals are computed,
+resampling must use distinct images or source groups rather than treating
+repeated comparison records as independent. Confidence intervals and
+variation across training seeds have not yet been measured.
+
+On video, group contiguous alerts into episodes. Match alerts one-to-one
+with annotated events of the same person and behavior using a temporal
+overlap criterion fixed before testing. Report event precision and recall,
+unmatched alert episodes per hour of evaluated footage, and median delay
+from annotated onset to the first matched alert. Also report runtime
+latency separately from the delay due to temporal confirmation. Detection
+mAP is not a substitute for a behavior or event metric.
+\subsection{Camera-tile detector validation}
+\label{sec:tile-validation}
+The first annotated batch contains 454 training images and 40 validation
+images, spanning single-view inputs and composite layouts with 2, 3, 4, 6,
+or 8 tiles. Table~\ref{tab:tile-training} reports the tile counts by class.
+These data are used to develop and validate the tile detector, not to
+measure person-level behavior recognition.
+
+\begin{table}[!htb]
+\centering
+\caption{Class distribution in the first batch of tile-detector data.
+Counts refer to annotated tiles, not images or people. The training and
+validation splits contain 454 and 40 images, respectively.}
+\label{tab:tile-training}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+ID & Camera-tile class & Training & Validation\\
+\midrule
+0 & Other view & 1,367 & 124\\
+1 & Judge and clerk view (\texttt{judge\_clerk}) & 706 & 58\\
+2 & Suspect view & 263 & 18\\
+3 & Screen sharing & 117 & 17\\
+4 & No signal & 111 & 11\\
+\midrule
+ & Total annotated tiles & 2,564 & 228\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The reported training run used 80 epochs, a batch size of 16, an initial
+learning rate of $10^{-3}$, a final learning-rate fraction of 0.01,
+momentum of 0.937, and weight decay of $5\times10^{-4}$. Mosaic augmentation
+was applied with probability 0.5 and disabled for the final 20 epochs.
+Horizontal flipping had probability 0.5; vertical flipping, MixUp, and
+copy--paste augmentation were disabled.
+
+Table~\ref{tab:tile-results} reports the YOLO11x detection results on the
+40-image validation split, containing 228 annotated camera tiles. Detection
+precision and recall assess the predicted boxes and classes;
+$\mathrm{mAP}_{50}$ summarizes average precision at an intersection-over-union
+threshold of 0.5, while $\mathrm{mAP}_{50:95}$ averages across thresholds
+from 0.5 to 0.95 in steps of 0.05. These localization metrics are reported
+separately from the binary behavior accuracy in Eq.~\ref{eq:accuracy}.
+
+\begin{table}[!htb]
+\centering
+\caption{YOLO11x camera-tile detection results on 40 validation images.
+$N$ denotes annotated tiles. Metric values are percentages, transcribed
+from the recorded detector validation: the overall row retains four-decimal
+source values, and class rows retain three-decimal source values before
+conversion to percentages.}
+\label{tab:tile-results}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}Yrrrrr@{}}
+\toprule
+Camera-tile class & $N$ & P & R & $\mathrm{mAP}_{50}$ & $\mathrm{mAP}_{50:95}$\\
+\midrule
+Other view & 124 & 98.30 & 92.20 & 99.10 & 98.40\\
+Judge and clerk view & 58 & 100.00 & 99.40 & 99.50 & 99.10\\
+Suspect view & 18 & 87.00 & 83.30 & 91.90 & 91.90\\
+Screen sharing & 17 & 98.50 & 94.10 & 99.20 & 99.20\\
+No signal & 11 & 90.70 & 100.00 & 98.80 & 96.80\\
+\midrule
+Overall & 228 & 94.88 & 93.82 & 97.69 & 97.06\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Overall box precision is 94.88\%, recall is 93.82\%,
+$\mathrm{mAP}_{50}$ is 97.69\%, and $\mathrm{mAP}_{50:95}$ is 97.06\%.
+The suspect view has the lowest precision, recall, and average precision,
+consistent with the validation notes describing confusion with other views
+in visually similar scenes. The no-signal class has only 11 validation
+tiles, so its 100\% reported recall rests on limited data. These are
+preliminary camera-tile validation measurements, not independent test
+results or end-to-end behavior-recognition scores.
+
+\subsection{Main comparison on still-image behavior recognition}
+\label{sec:still-baselines}
+Table~\ref{tab:main} reports the completed eight-model comparison on the
+available synthetic still images, including hard negatives. Each record
+queries one behavior of the target person. This experiment evaluates the
+recognition module; it does not measure camera-tile routing, automatic
+person extraction, or temporal confirmation.
+
+\begin{table}[!htb]
+\centering
+\caption{Recognition results on the synthetic courtroom test set
+(1,157 task records from 807 images).}
+\label{tab:main}
+\label{tab:task-accuracy}
+\begingroup
+\fontsize{9}{11}\selectfont
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.25}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}l*{12}{r}@{}}
+\toprule
+ & \multicolumn{1}{c}{Overall}
+ & \multicolumn{8}{c}{Per-task accuracy}
+ & \multicolumn{3}{c}{Pooled metrics}\\
+\cmidrule(lr){2-2}\cmidrule(lr){3-10}\cmidrule(l){11-13}
+Model & Acc. & B1 & B2 & B3 & B4 & B5 & B6 & B7 & B8 & P & R & M-F1\\
+\midrule
+ResNet-50 (RGB) & 81.50 & 67.15 & 80.85 & 77.86 & 87.07 & 94.00 & 71.83 & 78.67 & 92.67 & 73.02 & 73.75 & 79.61\\
+ResNet-50 (pose) + MLP & 75.71 & 79.56 & 68.79 & 55.71 & 82.31 & 94.00 & 61.97 & 74.00 & 87.33 & 61.00 & 82.50 & 74.84\\
+CLIP + linear head & 83.58 & 72.99 & 75.18 & 67.86 & 80.95 & 90.67 & 87.32 & 94.00 & \textbf{97.33} & 81.25 & 68.25 & 81.07\\
+RTMPose + MLP & 74.76 & 82.48 & 67.38 & 55.00 & 78.23 & \textbf{96.00} & 57.75 & 75.33 & 84.00 & 60.07 & 80.50 & 73.81\\
+\midrule
+Qwen3-VL-8B base & 93.69 & 97.08 & 97.87 & \textbf{97.86} & 89.80 & 80.00 & \textbf{100.00} & 92.67 & 95.33 & 95.04 & 86.25 & 92.86\\
+Qwen3-VL-8B LoRA & 94.90 & 97.08 & 92.91 & 94.29 & 91.84 & 92.67 & \textbf{100.00} & 93.33 & \textbf{97.33} & 87.47 & \textbf{99.50} & 94.53\\
+Qwen3-VL-30B-A3B base & 94.21 & \textbf{100.00} & \textbf{98.58} & 97.14 & 81.63 & 86.67 & \textbf{100.00} & \textbf{94.67} & 96.00 & \textbf{97.98} & 85.00 & 93.38\\
+Qwen3-VL-30B-A3B LoRA & \textbf{96.37} & 99.27 & 96.45 & 95.00 & \textbf{98.64} & 95.33 & \textbf{100.00} & 92.00 & 94.67 & 91.06 & 99.25 & \textbf{96.07}\\
+\bottomrule
+\end{tabular}%
+}
+\endgroup
+\par\smallskip
+{\fontsize{8}{10}\selectfont\raggedright
+\textit{Notes.} Scores are percentages; bold marks the column best,
+including ties. B1--B8 follow Table~\ref{tab:dataset}, with all test
+records included. The ResNet-50 pose extractor is frozen SimpleBaseline.
+Overall Acc., P, R, and binary macro-F1 (M-F1) pool all task records.
+\par}
+\end{table}
+
+Adaptation increases 8B overall accuracy from 93.69\% to 94.90\% and
+30B-A3B accuracy from 94.21\% to 96.37\%. Positive recall rises from
+86.25\% to 99.50\% for 8B and from 85.00\% to 99.25\% for 30B-A3B.
+This gain comes with more hard-negative false positives: 18 to 57 for 8B
+and 7 to 39 for 30B-A3B. All four VLM configurations make zero false positives on the
+400 ordinary negative records. The difficult comparisons therefore reveal
+a recall--false-positive trade-off that ordinary negative examples alone
+would conceal. The adapted 30B-A3B model has the highest overall accuracy
+and pooled binary macro-F1; compared with adapted 8B, it makes 18 fewer
+hard-negative false positives but misses one additional target example
+(3 rather than 2 of 400).
+
+Table~\ref{tab:task-accuracy} shows that adaptation does not improve every
+behavior. The largest accuracy gains concern atypical seated posture
+(80.00\% to 92.67\% for 8B; 86.67\% to 95.33\% for 30B-A3B) and, for
+30B-A3B, rising/leaving a seat (81.63\% to 98.64\%). Conversely, accuracy
+decreases for handheld calls and smoking in both model pairs, reflecting
+increased false positives on difficult normal examples. Drinking reaches
+100\% for all four VLM configurations on these 142 records, indicating that
+this particular subset does not distinguish the VLM configurations. These measurements
+characterize the present synthetic still-image benchmark; they do not
+establish performance on independent real courtroom videos.
+
+Among the four recognition baselines, CLIP with a linear head achieves the
+highest overall accuracy (83.58\%), followed by RGB ResNet-50 (81.50\%).
+The frozen ResNet-50 pose extractor plus MLP reaches 75.71\%, and
+RTMPose plus MLP reaches 74.76\%. Although RTMPose attains the highest
+accuracy on atypical seated posture (96.00\%), the pose-only classifiers
+have lower overall accuracy than the appearance-based classifiers on this
+benchmark. Joint coordinates do not directly retain the appearance of
+phones, cigarettes, or drinking vessels. These results concern static
+pose features and cannot establish the performance of temporal skeleton
+models. All eight configurations use one fixed split, and variation across
+random seeds remains unmeasured.
+
+\subsection{Ablation studies}
+\label{sec:behavior-ablation}
+\subsubsection{Effect of cropping on behavior recognition}
+The spatial comparison considers three visual inputs: a target-person
+crop, the selected courtroom camera view, and the complete multiview
+frame. All conditions use the Qwen3-VL-30B-A3B base model without LoRA
+and with temporal confirmation disabled ($K=1$). A matched comparison
+requires the same target person, task prompt, decoding settings, and
+declared image-pixel budget across inputs. The target must be identified
+in the camera view and complete frame so predictions refer to the same
+person. Cropping is intended to increase the relative scale of the
+target while reducing unrelated scene content.
+
+Table~\ref{tab:tile-ablation} records the author-supplied comparison for
+the existing 1,157-record test partition. Overall accuracy pools all test
+records, weighting each task by its record count as in
+Eq.~\ref{eq:accuracy}, rather than taking an unweighted average of task
+accuracies. The person-crop row reproduces the measured base-model
+reference in Table~\ref{tab:main}. Original full-scene courtroom images
+are not publicly released because of confidentiality requirements.
+The three newly generated scene/crop examples illustrate the input
+construction and are not the source of the eight-task accuracy values.
+
+\begin{table}[!htb]
+\centering
+\caption{Comparison of visual input scales with the 30B-A3B base model.
+All accuracy values are percentages.}
+\label{tab:tile-ablation}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}Y*{9}{r}@{}}
+\toprule
+ & \multicolumn{1}{c}{Overall}
+ & \multicolumn{8}{c}{Per-task accuracy}\\
+\cmidrule(lr){2-2}\cmidrule(l){3-10}
+Visual input & Acc. & B1 & B2 & B3 & B4 & B5 & B6 & B7 & B8\\
+\midrule
+Person crop & \textbf{94.21} & 100.00 & 98.58 & 97.14 & 81.63 & 86.67 & 100.00 & 94.67 & 96.00\\
+Single camera view & \textbf{80.38} & 87.59 & 82.27 & 78.57 & 70.07 & 74.00 & 83.80 & 82.00 & 85.33\\
+Full multiview frame & \textbf{71.82} & 76.64 & 73.76 & 70.71 & 67.35 & 66.00 & 77.46 & 72.67 & 70.67\\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+{\fontsize{8}{10}\selectfont\raggedright
+\textit{Notes.} B1--B8 follow Table~\ref{tab:dataset}.
+The single-camera and full-multiview results are author-supplied.
+Original full-scene courtroom images are withheld for confidentiality.
+\par}
+\end{table}
+
+In this author-supplied comparison, person crops achieve 94.21\% overall
+accuracy, compared with 80.38\% for a single camera view and 71.82\% for
+the complete multiview frame. The corresponding gaps are 13.83 and 22.39
+percentage points. Person crops have higher accuracy across all eight
+tasks, consistent with the motivation to preserve person-level detail
+under a fixed input budget.
+
+\subsubsection{Consecutive-frame confirmation}
+\label{sec:temporal-evaluation}
+The authors describe a separate temporal test collection derived from
+200 source videos, with one contiguous segment selected from each video.
+The comparison contains 579 labeled samples: 200 positive and 379 negative,
+with unequal counts across behavior categories. Each sample has one binary
+ground-truth label, shared by the three decision settings. It contains
+one image for $K=1$, three temporally ordered images of the same person
+for $K=3$, and five for $K=5$. The corresponding image-entry counts are
+579, 1,737, and 2,895, respectively. Each group nevertheless contributes
+only one final prediction and one ground-truth label. Thus, all three
+conditions have 579 evaluated samples, not 579, 1,737, and 2,895 independent
+labeled decisions. Original video materials are not publicly released
+because of confidentiality requirements.
+
+The comparison uses the LoRA-adapted Qwen3-VL-30B-A3B and the confirmation
+rule in Section~\ref{sec:confirmation}. Here, $K$ denotes the number of
+consecutive positive predictions for the same person required to trigger
+confirmation; it is not the number of images jointly supplied to the VLM.
+The settings $K=1$, $K=3$, and $K=5$ represent single-frame decisions,
+three-frame confirmation, and five-frame confirmation, respectively.
+Accuracy is calculated over the 579 sample-level decisions, and FPR over
+the 379 negative samples; recall is calculated over the 200 positive
+samples. A sample contributes only once regardless of its number of
+images. Metrics are pooled across samples rather than averaged over
+categories.
+To isolate confirmation, the per-frame recognizer, prompts, sampling
+policy, and person association must be held fixed across settings.
+Table~\ref{tab:confirmation} reports the confusion counts provided by
+the authors. Accuracy, FPR, and recall are calculated directly from these
+counts using $(\mathrm{TP}+\mathrm{TN})/579$,
+$\mathrm{FP}/379$, and $\mathrm{TP}/200$, respectively.
+
+\begin{table}[!htb]
+\centering
+\caption{Consecutive-frame comparison for the LoRA-adapted 30B-A3B
+model on 579 labeled samples. Each image group produces one decision.}
+\label{tab:confirmation}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}Y*{7}{r}@{}}
+\toprule
+ & \multicolumn{4}{c}{Confusion counts} & \multicolumn{3}{c}{Metrics (\%)}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-8}
+Images/sample & TP & FP & TN & FN & Accuracy & FPR & Recall\\
+\midrule
+1 ($K=1$) & 198 & 19 & 360 & 2 & 96.37 & 5.01 & 99.00\\
+3 ($K=3$) & 190 & 12 & 367 & 10 & 96.20 & 3.17 & 95.00\\
+5 ($K=5$) & 178 & 6 & 373 & 22 & 95.16 & 1.58 & 89.00\\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+{\fontsize{8}{10}\selectfont\raggedright
+\textit{Note.} Confusion counts are supplied by the authors; metric
+values are calculated from these counts. All settings use 200 positive
+and 379 negative samples. Multiple images share one sample-level label.
+Original video materials are withheld for confidentiality.
+\par}
+\end{table}
+
+In the supplied counts, three-frame confirmation reduces false positives
+from 19 to 12, while true positives decrease from 198 to 190. FPR falls
+from 5.01\% to 3.17\%, recall falls from 99.00\% to 95.00\%, and
+accuracy changes from 96.37\% to 96.20\%. Five-frame confirmation
+reduces false positives further to 6, but true positives fall to 178.
+Its FPR is 1.58\%, recall is 89.00\%, and accuracy is 95.16\%.
+These counts show fewer false positives together with more missed
+positive samples as the persistence requirement increases. The threshold
+therefore needs to balance false alerts and missed behaviors; the supplied
+sample-level counts do not measure short-event recall or onset-based
+alert delay.
+
+\draftnote{Document the sampling interval, the grouping of consecutive
+images, and the mapping from the 200 source segments to the 579 labeled
+samples. The confusion counts and their rounded metrics are numerically
+consistent; original per-sample temporal predictions have not been
+reproduced here.}
+\subsection{Generalization and robustness}
+\draftnote{Test unseen courtrooms and layouts with independent recordings.
+Break down results by person size, occlusion, lighting, quality, and class
+frequency. Distinguish zero-shot transfer from adaptation with extra data.}
+\subsection{Efficiency and deployment evaluation}
+\draftnote{Report end-to-end latency, throughput, memory, VLM calls, and visual
+tokens where measurable. State sampling rate and hardware. A real-time claim
+requires sustained-load evidence including multiple people and preprocessing.
+Separate inference latency from consecutive-frame confirmation delay. Report
+actual deployment sites, recording hours, and review outcomes only when
+verified; otherwise describe deployment as a planned evaluation.}
+\subsection{Qualitative results and failure analysis}
+\draftnote{Compare methods on identical examples. Show successes and failures:
+missed detections, context loss, ambiguous actions, and unsupported model
+descriptions. Include source evidence rather than favorable examples only.}
+
+% ==================== 6 讨论 ====================
+\section{Discussion and Limitations}\label{sec:discussion}
+\subsection{Interpretation of findings}
+\draftnote{Answer each research question from measured results. Separate gains
+from data, adaptation, and input design. Explain the limits of generalization
+and avoid equating more domain data with a new learning algorithm.}
+\subsection{Applicability to courtroom inspection}
+\draftnote{Explain human review using source timestamps and person-associated
+observations. Treat role- or stage-dependent rules as future work unless
+modeled and evaluated. Do not claim legal determinations or identity
+verification from seat position alone.}
+\subsection{Limitations and responsible data use}
+\draftnote{Discuss coverage, rare labels, ambiguity, image quality, domain
+shift, access restrictions, and VLM failure modes. Describe actual research
+authorization and privacy handling. Bound claims by observable evidence.}
+
+% ==================== 7 结论 ====================
+\section{Conclusion}\label{sec:conclusion}
+\draftnote{After experiments, summarize the verified dataset, implemented
+method, and principal measured findings. State concrete limitations and
+future directions. Introduce no new results or unsupported first claims.}
+
+% ==================== 声明和附录 ====================
+\section*{Declarations}
+\noindent\textbf{Data availability.} \pending{}: state the confirmed access
+model and provide a persistent link when available.
+
+\smallskip\noindent\textbf{Code availability.} \pending{}: provide repository,
+version, environment, and evaluation instructions if release is confirmed.
+
+\smallskip\noindent\textbf{Funding.} \pending{}: confirm actual funding sources.
+
+\smallskip\noindent\textbf{Declaration of competing interest.}
+\pending{}: obtain confirmation from all authors.
+
+\smallskip\noindent\textbf{CRediT authorship contribution statement.}
+\pending{}: list confirmed author names and actual contributions.
+
+\smallskip\noindent\textbf{Research permissions and ethics.}
+\pending{}: report actual authorization, consent, or review status;
+do not invent approval identifiers.
+
+\smallskip\noindent\textbf{Declaration of generative AI use.}
+\pending{}: disclose actual manuscript-preparation use under the publisher
+policy at submission. VLM use as a research method is described separately.
+
+\appendix
+\section{Annotation Handbook and Output Schema}
+\draftnote{Provide finalized labels, inclusion and exclusion examples,
+annotation fields, and human-review instructions.}
+\section{Training Configuration and Prompts}
+\draftnote{Provide exact prompts, checkpoint identifiers, training settings,
+data versions, and seeds used in the reported experiments.}
+\section{Additional Results}
+\draftnote{Include per-class results, uncertainty estimates, split details,
+additional ablations, and representative failures.}
+
+% 参考文献包括姿态与动作识别、视觉语言模型及时序分析、相关数据集。
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+\end{document}

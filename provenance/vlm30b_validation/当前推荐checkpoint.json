@@ -1,0 +1,29 @@
+{
+  "selected_checkpoint": "checkpoint-492",
+  "selected_adapter": "/home/autogpt/llama_factory3/LLaMA-Factory-main/saves/courtroom_qwen3vl30b_lora_1epoch_20261125_175012/model/checkpoint-492",
+  "reference_checkpoint": "checkpoint-615",
+  "selection_report": "/home/autogpt/llama_factory3/LLaMA-Factory-main/saves/courtroom_qwen3vl30b_lora_1epoch_20261125_175012/validation_checkpoint_selection/20261127_121530/selection_report.json",
+  "comparison": "/home/autogpt/llama_factory3/LLaMA-Factory-main/saves/courtroom_qwen3vl30b_lora_1epoch_20261125_175012/validation_checkpoint_selection/20261127_121530/comparison.md",
+  "selection_rule": {
+    "reference": "checkpoint-615",
+    "eligible": "checkpoint only; zero invalid JSON; total and every-task violation true-positive counts must be at least those of reference 615 on this validation set",
+    "ranking": [
+      "lowest hard false-positive count / 240",
+      "lowest worst-task hard false-positive count / 30",
+      "lowest ordinary false-positive count / 400",
+      "highest overall macro-F1",
+      "earlier checkpoint step"
+    ],
+    "base_is_reference_only": true,
+    "frozen_before_predictions": true,
+    "test_metrics_not_used": true
+  },
+  "validation_sha256": "378df1163337e422bdb2667f6847a341ef993db20d4e5d83c2242bf9f306af19",
+  "validation_records": 1040,
+  "validation_hard_records": 240,
+  "inference_adapter_mode": "unmerged PEFT adapter, as evaluated in this run",
+  "test_set_used_for_selection": false,
+  "original_loss_selected_checkpoint": "checkpoint-615",
+  "training_summary_and_weights_preserved": true,
+  "updated_at": "2026-11-27T13:18:42.698672+08:00"
+}

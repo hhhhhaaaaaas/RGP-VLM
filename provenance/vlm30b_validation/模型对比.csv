@@ -1,0 +1,7 @@
+﻿model,step,violation_recall,missed_violations,hard_false_positives,hard_false_positive_rate,ordinary_false_positives,ordinary_false_positive_rate,macro_f1,invalid_json,eligible,recall_regression_tasks,old_ordinary_validation_loss
+base,,0.83,68,3,0.0125,1,0.0025,0.9243012422360248,0,False,"['吸烟', '坐姿不端正', '激烈行为', '起身离席']",
+checkpoint-615,615,0.9875,5,33,0.1375,0,0.0,0.9618774212467781,0,True,[],0.0027967439964413643
+checkpoint-123,123,0.965,14,62,0.25833333333333336,1,0.0025,0.923377146525898,0,False,"['坐姿不端正', '起身离席']",0.005581764969974756
+checkpoint-246,246,0.96,16,11,0.04583333333333333,0,0.0,0.9725130313486527,0,False,"['吸烟', '坐姿不端正', '打电话', '疑似瞌睡', '起身离席']",0.01565701514482498
+checkpoint-369,369,0.9875,5,33,0.1375,0,0.0,0.9618774212467781,0,True,[],0.0037790932692587376
+checkpoint-492,492,0.9875,5,31,0.12916666666666668,0,0.0,0.9638541654598747,0,True,[],0.0035762181505560875

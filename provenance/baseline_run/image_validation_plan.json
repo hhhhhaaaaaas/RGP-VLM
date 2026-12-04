@@ -1,0 +1,21 @@
+{
+  "created_unix": 1795767632.4721918,
+  "reason": "Training loss collapsed while validation loss increased. Add conservative backbone LR using validation only.",
+  "candidates": [
+    {
+      "name": "uniform",
+      "backbone_lr": 0.0003,
+      "head_lr": 0.0003
+    },
+    {
+      "name": "differential",
+      "backbone_lr": 1e-05,
+      "head_lr": 0.001
+    }
+  ],
+  "selection": "highest validation mean task binary macro-F1, then lowest validation BCE",
+  "test_used_to_choose_candidates_or_winner": false,
+  "max_epochs": 30,
+  "patience": 8,
+  "seed": 42
+}

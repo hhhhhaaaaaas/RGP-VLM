@@ -1,0 +1,22 @@
+{
+  "state": "completed",
+  "model": "rtmpose_mlp",
+  "best_epoch": 43,
+  "epochs": 68,
+  "overall": {
+    "n": 1157,
+    "correct": 865,
+    "accuracy": 0.7476231633535004,
+    "precision": 0.6007462686567164,
+    "recall": 0.805,
+    "f1": 0.688034188034188,
+    "macro_f1": 0.7380664408966295,
+    "tp": 322,
+    "tn": 543,
+    "fp": 214,
+    "fn": 78,
+    "mean_task_accuracy": 0.7452109288415247,
+    "mean_task_macro_f1": 0.7372446522863336
+  },
+  "unix": 1795767652.3529844
+}

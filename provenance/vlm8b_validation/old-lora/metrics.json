@@ -1,0 +1,807 @@
+{
+  "overall": {
+    "records": 1040,
+    "tp": 398,
+    "tn": 531,
+    "fp": 109,
+    "missed_violations_including_invalid": 2,
+    "positives": 400,
+    "negatives": 640,
+    "violation_recall": 0.995,
+    "false_positive_rate": 0.1703125,
+    "negative_error_rate": 0.1703125,
+    "invalid_json": 0,
+    "accuracy": 0.8932692307692308,
+    "macro_f1": 0.8914946832958772,
+    "per_label": {
+      "有违规": {
+        "support": 400,
+        "precision": 0.7850098619329389,
+        "recall": 0.995,
+        "f1": 0.8776185226019846
+      },
+      "无违规": {
+        "support": 640,
+        "precision": 0.9962476547842402,
+        "recall": 0.8296875,
+        "f1": 0.9053708439897699
+      }
+    }
+  },
+  "by_source": {
+    "standard": {
+      "records": 800,
+      "tp": 398,
+      "tn": 400,
+      "fp": 0,
+      "missed_violations_including_invalid": 2,
+      "positives": 400,
+      "negatives": 400,
+      "violation_recall": 0.995,
+      "false_positive_rate": 0.0,
+      "negative_error_rate": 0.0,
+      "invalid_json": 0,
+      "accuracy": 0.9975,
+      "macro_f1": 0.9974999843749024,
+      "per_label": {
+        "有违规": {
+          "support": 400,
+          "precision": 1.0,
+          "recall": 0.995,
+          "f1": 0.9974937343358395
+        },
+        "无违规": {
+          "support": 400,
+          "precision": 0.9950248756218906,
+          "recall": 1.0,
+          "f1": 0.9975062344139651
+        }
+      }
+    },
+    "hard": {
+      "records": 240,
+      "tp": 0,
+      "tn": 131,
+      "fp": 109,
+      "missed_violations_including_invalid": 0,
+      "positives": 0,
+      "negatives": 240,
+      "violation_recall": null,
+      "false_positive_rate": 0.45416666666666666,
+      "negative_error_rate": 0.45416666666666666,
+      "invalid_json": 0,
+      "accuracy": 0.5458333333333333,
+      "macro_f1": 0.353099730458221,
+      "per_label": {
+        "有违规": {
+          "support": 0,
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0
+        },
+        "无违规": {
+          "support": 240,
+          "precision": 1.0,
+          "recall": 0.5458333333333333,
+          "f1": 0.706199460916442
+        }
+      }
+    }
+  },
+  "per_task": {
+    "吸烟": {
+      "records": 130,
+      "tp": 50,
+      "tn": 59,
+      "fp": 21,
+      "missed_violations_including_invalid": 0,
+      "positives": 50,
+      "negatives": 80,
+      "violation_recall": 1.0,
+      "false_positive_rate": 0.2625,
+      "negative_error_rate": 0.2625,
+      "invalid_json": 0,
+      "accuracy": 0.8384615384615385,
+      "macro_f1": 0.837683572150544,
+      "per_label": {
+        "有违规": {
+          "support": 50,
+          "precision": 0.704225352112676,
+          "recall": 1.0,
+          "f1": 0.8264462809917356
+        },
+        "无违规": {
+          "support": 80,
+          "precision": 1.0,
+          "recall": 0.7375,
+          "f1": 0.8489208633093526
+        }
+      }
+    },
+    "喝水": {
+      "records": 130,
+      "tp": 50,
+      "tn": 79,
+      "fp": 1,
+      "missed_violations_including_invalid": 0,
+      "positives": 50,
+      "negatives": 80,
+      "violation_recall": 1.0,
+      "false_positive_rate": 0.0125,
+      "negative_error_rate": 0.0125,
+      "invalid_json": 0,
+      "accuracy": 0.9923076923076923,
+      "macro_f1": 0.9919048508624447,
+      "per_label": {
+        "有违规": {
+          "support": 50,
+          "precision": 0.9803921568627451,
+          "recall": 1.0,
+          "f1": 0.9900990099009901
+        },
+        "无违规": {
+          "support": 80,
+          "precision": 1.0,
+          "recall": 0.9875,
+          "f1": 0.9937106918238994
+        }
+      }
+    },
+    "坐姿不端正": {
+      "records": 130,
+      "tp": 50,
+      "tn": 69,
+      "fp": 11,
+      "missed_violations_including_invalid": 0,
+      "positives": 50,
+      "negatives": 80,
+      "violation_recall": 1.0,
+      "false_positive_rate": 0.1375,
+      "negative_error_rate": 0.1375,
+      "invalid_json": 0,
+      "accuracy": 0.9153846153846154,
+      "macro_f1": 0.913537698772598,
+      "per_label": {
+        "有违规": {
+          "support": 50,
+          "precision": 0.819672131147541,
+          "recall": 1.0,
+          "f1": 0.9009009009009009
+        },
+        "无违规": {
+          "support": 80,
+          "precision": 1.0,
+          "recall": 0.8625,
+          "f1": 0.9261744966442953
+        }
+      }
+    },
+    "打电话": {
+      "records": 130,
+      "tp": 50,
+      "tn": 57,
+      "fp": 23,
+      "missed_violations_including_invalid": 0,
+      "positives": 50,
+      "negatives": 80,
+      "violation_recall": 1.0,
+      "false_positive_rate": 0.2875,
+      "negative_error_rate": 0.2875,
+      "invalid_json": 0,
+      "accuracy": 0.823076923076923,
+      "macro_f1": 0.8225624592012344,
+      "per_label": {
+        "有违规": {
+          "support": 50,
+          "precision": 0.684931506849315,
+          "recall": 1.0,
+          "f1": 0.8130081300813008
+        },
+        "无违规": {
+          "support": 80,
+          "precision": 1.0,
+          "recall": 0.7125,
+          "f1": 0.8321167883211679
+        }
+      }
+    },
+    "激烈行为": {
+      "records": 130,
+      "tp": 50,
+      "tn": 64,
+      "fp": 16,
+      "missed_violations_including_invalid": 0,
+      "positives": 50,
+      "negatives": 80,
+      "violation_recall": 1.0,
+      "false_positive_rate": 0.2,
+      "negative_error_rate": 0.2,
+      "invalid_json": 0,
+      "accuracy": 0.8769230769230769,
+      "macro_f1": 0.8754789272030651,
+      "per_label": {
+        "有违规": {
+          "support": 50,
+          "precision": 0.7575757575757576,
+          "recall": 1.0,
+          "f1": 0.8620689655172413
+        },
+        "无违规": {
+          "support": 80,
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.8888888888888888
+        }
+      }
+    },
+    "玩手机": {
+      "records": 130,
+      "tp": 50,
+      "tn": 72,
+      "fp": 8,
+      "missed_violations_including_invalid": 0,
+      "positives": 50,
+      "negatives": 80,
+      "violation_recall": 1.0,
+      "false_positive_rate": 0.1,
+      "negative_error_rate": 0.1,
+      "invalid_json": 0,
+      "accuracy": 0.9384615384615385,
+      "macro_f1": 0.9366471734892787,
+      "per_label": {
+        "有违规": {
+          "support": 50,
+          "precision": 0.8620689655172413,
+          "recall": 1.0,
+          "f1": 0.9259259259259259
+        },
+        "无违规": {
+          "support": 80,
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1": 0.9473684210526315
+        }
+      }
+    },
+    "疑似瞌睡": {
+      "records": 130,
+      "tp": 48,
+      "tn": 64,
+      "fp": 16,
+      "missed_violations_including_invalid": 2,
+      "positives": 50,
+      "negatives": 80,
+      "violation_recall": 0.96,
+      "false_positive_rate": 0.2,
+      "negative_error_rate": 0.2,
+      "invalid_json": 0,
+      "accuracy": 0.8615384615384616,
+      "macro_f1": 0.859408795962509,
+      "per_label": {
+        "有违规": {
+          "support": 50,
+          "precision": 0.75,
+          "recall": 0.96,
+          "f1": 0.8421052631578947
+        },
+        "无违规": {
+          "support": 80,
+          "precision": 0.9696969696969697,
+          "recall": 0.8,
+          "f1": 0.8767123287671232
+        }
+      }
+    },
+    "起身离席": {
+      "records": 130,
+      "tp": 50,
+      "tn": 67,
+      "fp": 13,
+      "missed_violations_including_invalid": 0,
+      "positives": 50,
+      "negatives": 80,
+      "violation_recall": 1.0,
+      "false_positive_rate": 0.1625,
+      "negative_error_rate": 0.1625,
+      "invalid_json": 0,
+      "accuracy": 0.9,
+      "macro_f1": 0.8982601890313648,
+      "per_label": {
+        "有违规": {
+          "support": 50,
+          "precision": 0.7936507936507936,
+          "recall": 1.0,
+          "f1": 0.8849557522123894
+        },
+        "无违规": {
+          "support": 80,
+          "precision": 1.0,
+          "recall": 0.8375,
+          "f1": 0.9115646258503401
+        }
+      }
+    }
+  },
+  "per_task_by_source": {
+    "吸烟": {
+      "standard": {
+        "records": 100,
+        "tp": 50,
+        "tn": 50,
+        "fp": 0,
+        "missed_violations_including_invalid": 0,
+        "positives": 50,
+        "negatives": 50,
+        "violation_recall": 1.0,
+        "false_positive_rate": 0.0,
+        "negative_error_rate": 0.0,
+        "invalid_json": 0,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "per_label": {
+          "有违规": {
+            "support": 50,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "无违规": {
+            "support": 50,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      },
+      "hard": {
+        "records": 30,
+        "tp": 0,
+        "tn": 9,
+        "fp": 21,
+        "missed_violations_including_invalid": 0,
+        "positives": 0,
+        "negatives": 30,
+        "violation_recall": null,
+        "false_positive_rate": 0.7,
+        "negative_error_rate": 0.7,
+        "invalid_json": 0,
+        "accuracy": 0.3,
+        "macro_f1": 0.23076923076923078,
+        "per_label": {
+          "有违规": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "无违规": {
+            "support": 30,
+            "precision": 1.0,
+            "recall": 0.3,
+            "f1": 0.46153846153846156
+          }
+        }
+      }
+    },
+    "喝水": {
+      "standard": {
+        "records": 100,
+        "tp": 50,
+        "tn": 50,
+        "fp": 0,
+        "missed_violations_including_invalid": 0,
+        "positives": 50,
+        "negatives": 50,
+        "violation_recall": 1.0,
+        "false_positive_rate": 0.0,
+        "negative_error_rate": 0.0,
+        "invalid_json": 0,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "per_label": {
+          "有违规": {
+            "support": 50,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "无违规": {
+            "support": 50,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      },
+      "hard": {
+        "records": 30,
+        "tp": 0,
+        "tn": 29,
+        "fp": 1,
+        "missed_violations_including_invalid": 0,
+        "positives": 0,
+        "negatives": 30,
+        "violation_recall": null,
+        "false_positive_rate": 0.03333333333333333,
+        "negative_error_rate": 0.03333333333333333,
+        "invalid_json": 0,
+        "accuracy": 0.9666666666666667,
+        "macro_f1": 0.4915254237288136,
+        "per_label": {
+          "有违规": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "无违规": {
+            "support": 30,
+            "precision": 1.0,
+            "recall": 0.9666666666666667,
+            "f1": 0.9830508474576272
+          }
+        }
+      }
+    },
+    "坐姿不端正": {
+      "standard": {
+        "records": 100,
+        "tp": 50,
+        "tn": 50,
+        "fp": 0,
+        "missed_violations_including_invalid": 0,
+        "positives": 50,
+        "negatives": 50,
+        "violation_recall": 1.0,
+        "false_positive_rate": 0.0,
+        "negative_error_rate": 0.0,
+        "invalid_json": 0,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "per_label": {
+          "有违规": {
+            "support": 50,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "无违规": {
+            "support": 50,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      },
+      "hard": {
+        "records": 30,
+        "tp": 0,
+        "tn": 19,
+        "fp": 11,
+        "missed_violations_including_invalid": 0,
+        "positives": 0,
+        "negatives": 30,
+        "violation_recall": null,
+        "false_positive_rate": 0.36666666666666664,
+        "negative_error_rate": 0.36666666666666664,
+        "invalid_json": 0,
+        "accuracy": 0.6333333333333333,
+        "macro_f1": 0.3877551020408163,
+        "per_label": {
+          "有违规": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "无违规": {
+            "support": 30,
+            "precision": 1.0,
+            "recall": 0.6333333333333333,
+            "f1": 0.7755102040816326
+          }
+        }
+      }
+    },
+    "打电话": {
+      "standard": {
+        "records": 100,
+        "tp": 50,
+        "tn": 50,
+        "fp": 0,
+        "missed_violations_including_invalid": 0,
+        "positives": 50,
+        "negatives": 50,
+        "violation_recall": 1.0,
+        "false_positive_rate": 0.0,
+        "negative_error_rate": 0.0,
+        "invalid_json": 0,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "per_label": {
+          "有违规": {
+            "support": 50,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "无违规": {
+            "support": 50,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      },
+      "hard": {
+        "records": 30,
+        "tp": 0,
+        "tn": 7,
+        "fp": 23,
+        "missed_violations_including_invalid": 0,
+        "positives": 0,
+        "negatives": 30,
+        "violation_recall": null,
+        "false_positive_rate": 0.7666666666666667,
+        "negative_error_rate": 0.7666666666666667,
+        "invalid_json": 0,
+        "accuracy": 0.23333333333333334,
+        "macro_f1": 0.1891891891891892,
+        "per_label": {
+          "有违规": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "无违规": {
+            "support": 30,
+            "precision": 1.0,
+            "recall": 0.23333333333333334,
+            "f1": 0.3783783783783784
+          }
+        }
+      }
+    },
+    "激烈行为": {
+      "standard": {
+        "records": 100,
+        "tp": 50,
+        "tn": 50,
+        "fp": 0,
+        "missed_violations_including_invalid": 0,
+        "positives": 50,
+        "negatives": 50,
+        "violation_recall": 1.0,
+        "false_positive_rate": 0.0,
+        "negative_error_rate": 0.0,
+        "invalid_json": 0,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "per_label": {
+          "有违规": {
+            "support": 50,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "无违规": {
+            "support": 50,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      },
+      "hard": {
+        "records": 30,
+        "tp": 0,
+        "tn": 14,
+        "fp": 16,
+        "missed_violations_including_invalid": 0,
+        "positives": 0,
+        "negatives": 30,
+        "violation_recall": null,
+        "false_positive_rate": 0.5333333333333333,
+        "negative_error_rate": 0.5333333333333333,
+        "invalid_json": 0,
+        "accuracy": 0.4666666666666667,
+        "macro_f1": 0.3181818181818182,
+        "per_label": {
+          "有违规": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "无违规": {
+            "support": 30,
+            "precision": 1.0,
+            "recall": 0.4666666666666667,
+            "f1": 0.6363636363636364
+          }
+        }
+      }
+    },
+    "玩手机": {
+      "standard": {
+        "records": 100,
+        "tp": 50,
+        "tn": 50,
+        "fp": 0,
+        "missed_violations_including_invalid": 0,
+        "positives": 50,
+        "negatives": 50,
+        "violation_recall": 1.0,
+        "false_positive_rate": 0.0,
+        "negative_error_rate": 0.0,
+        "invalid_json": 0,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "per_label": {
+          "有违规": {
+            "support": 50,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "无违规": {
+            "support": 50,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      },
+      "hard": {
+        "records": 30,
+        "tp": 0,
+        "tn": 22,
+        "fp": 8,
+        "missed_violations_including_invalid": 0,
+        "positives": 0,
+        "negatives": 30,
+        "violation_recall": null,
+        "false_positive_rate": 0.26666666666666666,
+        "negative_error_rate": 0.26666666666666666,
+        "invalid_json": 0,
+        "accuracy": 0.7333333333333333,
+        "macro_f1": 0.4230769230769231,
+        "per_label": {
+          "有违规": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "无违规": {
+            "support": 30,
+            "precision": 1.0,
+            "recall": 0.7333333333333333,
+            "f1": 0.8461538461538461
+          }
+        }
+      }
+    },
+    "疑似瞌睡": {
+      "standard": {
+        "records": 100,
+        "tp": 48,
+        "tn": 50,
+        "fp": 0,
+        "missed_violations_including_invalid": 2,
+        "positives": 50,
+        "negatives": 50,
+        "violation_recall": 0.96,
+        "false_positive_rate": 0.0,
+        "negative_error_rate": 0.0,
+        "invalid_json": 0,
+        "accuracy": 0.98,
+        "macro_f1": 0.9799919967987194,
+        "per_label": {
+          "有违规": {
+            "support": 50,
+            "precision": 1.0,
+            "recall": 0.96,
+            "f1": 0.9795918367346939
+          },
+          "无违规": {
+            "support": 50,
+            "precision": 0.9615384615384616,
+            "recall": 1.0,
+            "f1": 0.9803921568627451
+          }
+        }
+      },
+      "hard": {
+        "records": 30,
+        "tp": 0,
+        "tn": 14,
+        "fp": 16,
+        "missed_violations_including_invalid": 0,
+        "positives": 0,
+        "negatives": 30,
+        "violation_recall": null,
+        "false_positive_rate": 0.5333333333333333,
+        "negative_error_rate": 0.5333333333333333,
+        "invalid_json": 0,
+        "accuracy": 0.4666666666666667,
+        "macro_f1": 0.3181818181818182,
+        "per_label": {
+          "有违规": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "无违规": {
+            "support": 30,
+            "precision": 1.0,
+            "recall": 0.4666666666666667,
+            "f1": 0.6363636363636364
+          }
+        }
+      }
+    },
+    "起身离席": {
+      "standard": {
+        "records": 100,
+        "tp": 50,
+        "tn": 50,
+        "fp": 0,
+        "missed_violations_including_invalid": 0,
+        "positives": 50,
+        "negatives": 50,
+        "violation_recall": 1.0,
+        "false_positive_rate": 0.0,
+        "negative_error_rate": 0.0,
+        "invalid_json": 0,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "per_label": {
+          "有违规": {
+            "support": 50,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "无违规": {
+            "support": 50,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      },
+      "hard": {
+        "records": 30,
+        "tp": 0,
+        "tn": 17,
+        "fp": 13,
+        "missed_violations_including_invalid": 0,
+        "positives": 0,
+        "negatives": 30,
+        "violation_recall": null,
+        "false_positive_rate": 0.43333333333333335,
+        "negative_error_rate": 0.43333333333333335,
+        "invalid_json": 0,
+        "accuracy": 0.5666666666666667,
+        "macro_f1": 0.3617021276595745,
+        "per_label": {
+          "有违规": {
+            "support": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "无违规": {
+            "support": 30,
+            "precision": 1.0,
+            "recall": 0.5666666666666667,
+            "f1": 0.723404255319149
+          }
+        }
+      }
+    }
+  }
+}

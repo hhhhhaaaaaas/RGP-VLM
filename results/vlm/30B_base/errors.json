@@ -1,0 +1,672 @@
+[
+  {
+    "index": 14,
+    "task": "起身离席",
+    "source": "standard",
+    "image": "images/test/04_起身离席/test_04_leaving_036.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 22,
+    "task": "坐姿不端正",
+    "source": "standard",
+    "image": "images/test/05_坐姿不端正/test_05_posture_043.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 37,
+    "task": "坐姿不端正",
+    "source": "standard",
+    "image": "images/test/05_坐姿不端正/test_05_posture_015.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 49,
+    "task": "起身离席",
+    "source": "standard",
+    "image": "images/test/04_起身离席/test_04_leaving_018.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 59,
+    "task": "坐姿不端正",
+    "source": "standard",
+    "image": "images/test/05_坐姿不端正/test_05_posture_033.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 60,
+    "task": "坐姿不端正",
+    "source": "standard",
+    "image": "images/test/05_坐姿不端正/test_05_posture_034.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 62,
+    "task": "起身离席",
+    "source": "standard",
+    "image": "images/test/04_起身离席/test_04_leaving_032.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 87,
+    "task": "打电话",
+    "source": "standard",
+    "image": "images/test/02_打电话/test_02_calling_010.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 93,
+    "task": "激烈行为",
+    "source": "standard",
+    "image": "images/test/08_激烈行为/test_08_heated_003.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 98,
+    "task": "激烈行为",
+    "source": "standard",
+    "image": "images/test/08_激烈行为/test_08_heated_032.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 107,
+    "task": "坐姿不端正",
+    "source": "standard",
+    "image": "images/test/05_坐姿不端正/test_05_posture_040.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 115,
+    "task": "坐姿不端正",
+    "source": "standard",
+    "image": "images/test/05_坐姿不端正/test_05_posture_050.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 121,
+    "task": "吸烟",
+    "source": "standard",
+    "image": "images/test/03_吸烟/test_03_smoking_027.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 148,
+    "task": "坐姿不端正",
+    "source": "standard",
+    "image": "images/test/05_坐姿不端正/test_05_posture_003.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 186,
+    "task": "吸烟",
+    "source": "standard",
+    "image": "images/test/03_吸烟/test_03_smoking_024.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 188,
+    "task": "起身离席",
+    "source": "standard",
+    "image": "images/test/04_起身离席/test_04_leaving_025.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 207,
+    "task": "起身离席",
+    "source": "standard",
+    "image": "images/test/04_起身离席/test_04_leaving_041.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 220,
+    "task": "起身离席",
+    "source": "standard",
+    "image": "images/test/04_起身离席/test_04_leaving_015.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 225,
+    "task": "起身离席",
+    "source": "standard",
+    "image": "images/test/04_起身离席/test_04_leaving_007.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 232,
+    "task": "起身离席",
+    "source": "standard",
+    "image": "images/test/04_起身离席/test_04_leaving_017.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 233,
+    "task": "坐姿不端正",
+    "source": "standard",
+    "image": "images/test/05_坐姿不端正/test_05_posture_004.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 234,
+    "task": "坐姿不端正",
+    "source": "standard",
+    "image": "images/test/05_坐姿不端正/test_05_posture_027.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 253,
+    "task": "起身离席",
+    "source": "standard",
+    "image": "images/test/04_起身离席/test_04_leaving_003.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 268,
+    "task": "起身离席",
+    "source": "standard",
+    "image": "images/test/04_起身离席/test_04_leaving_029.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 270,
+    "task": "起身离席",
+    "source": "standard",
+    "image": "images/test/04_起身离席/test_04_leaving_026.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 282,
+    "task": "起身离席",
+    "source": "standard",
+    "image": "images/test/04_起身离席/test_04_leaving_020.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 283,
+    "task": "坐姿不端正",
+    "source": "standard",
+    "image": "images/test/05_坐姿不端正/test_05_posture_039.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 294,
+    "task": "坐姿不端正",
+    "source": "standard",
+    "image": "images/test/05_坐姿不端正/test_05_posture_009.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 314,
+    "task": "坐姿不端正",
+    "source": "standard",
+    "image": "images/test/05_坐姿不端正/test_05_posture_002.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 326,
+    "task": "疑似瞌睡",
+    "source": "standard",
+    "image": "images/test/07_疑似瞌睡/test_07_drowsy_043.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 347,
+    "task": "起身离席",
+    "source": "standard",
+    "image": "images/test/04_起身离席/test_04_leaving_009.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 360,
+    "task": "坐姿不端正",
+    "source": "standard",
+    "image": "images/test/05_坐姿不端正/test_05_posture_010.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 403,
+    "task": "坐姿不端正",
+    "source": "standard",
+    "image": "images/test/05_坐姿不端正/test_05_posture_028.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 404,
+    "task": "激烈行为",
+    "source": "standard",
+    "image": "images/test/08_激烈行为/test_08_heated_028.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 416,
+    "task": "坐姿不端正",
+    "source": "standard",
+    "image": "images/test/05_坐姿不端正/test_05_posture_022.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 428,
+    "task": "起身离席",
+    "source": "standard",
+    "image": "images/test/04_起身离席/test_04_leaving_005.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 431,
+    "task": "起身离席",
+    "source": "standard",
+    "image": "images/test/04_起身离席/test_04_leaving_014.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 432,
+    "task": "起身离席",
+    "source": "standard",
+    "image": "images/test/04_起身离席/test_04_leaving_043.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 449,
+    "task": "激烈行为",
+    "source": "standard",
+    "image": "images/test/08_激烈行为/test_08_heated_037.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 464,
+    "task": "吸烟",
+    "source": "standard",
+    "image": "images/test/03_吸烟/test_03_smoking_002.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 466,
+    "task": "吸烟",
+    "source": "standard",
+    "image": "images/test/03_吸烟/test_03_smoking_038.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 467,
+    "task": "起身离席",
+    "source": "standard",
+    "image": "images/test/04_起身离席/test_04_leaving_049.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 501,
+    "task": "起身离席",
+    "source": "standard",
+    "image": "images/test/04_起身离席/test_04_leaving_002.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 510,
+    "task": "起身离席",
+    "source": "standard",
+    "image": "images/test/04_起身离席/test_04_leaving_031.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 512,
+    "task": "坐姿不端正",
+    "source": "standard",
+    "image": "images/test/05_坐姿不端正/test_05_posture_014.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 537,
+    "task": "起身离席",
+    "source": "standard",
+    "image": "images/test/04_起身离席/test_04_leaving_024.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 560,
+    "task": "激烈行为",
+    "source": "standard",
+    "image": "images/test/08_激烈行为/test_08_heated_015.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 573,
+    "task": "起身离席",
+    "source": "standard",
+    "image": "images/test/04_起身离席/test_04_leaving_033.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 578,
+    "task": "起身离席",
+    "source": "standard",
+    "image": "images/test/04_起身离席/test_04_leaving_050.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 603,
+    "task": "坐姿不端正",
+    "source": "standard",
+    "image": "images/test/05_坐姿不端正/test_05_posture_008.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 620,
+    "task": "坐姿不端正",
+    "source": "standard",
+    "image": "images/test/05_坐姿不端正/test_05_posture_021.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 621,
+    "task": "起身离席",
+    "source": "standard",
+    "image": "images/test/04_起身离席/test_04_leaving_037.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 648,
+    "task": "激烈行为",
+    "source": "standard",
+    "image": "images/test/08_激烈行为/test_08_heated_030.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 650,
+    "task": "坐姿不端正",
+    "source": "standard",
+    "image": "images/test/05_坐姿不端正/test_05_posture_020.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 667,
+    "task": "起身离席",
+    "source": "standard",
+    "image": "images/test/04_起身离席/test_04_leaving_006.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 683,
+    "task": "起身离席",
+    "source": "standard",
+    "image": "images/test/04_起身离席/test_04_leaving_047.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 693,
+    "task": "打电话",
+    "source": "standard",
+    "image": "images/test/02_打电话/test_02_calling_020.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 714,
+    "task": "坐姿不端正",
+    "source": "standard",
+    "image": "images/test/05_坐姿不端正/test_05_posture_044.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 743,
+    "task": "起身离席",
+    "source": "standard",
+    "image": "images/test/04_起身离席/test_04_leaving_011.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 786,
+    "task": "起身离席",
+    "source": "standard",
+    "image": "images/test/04_起身离席/test_04_leaving_048.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\":\"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 878,
+    "task": "疑似瞌睡",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_07_041.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\":\"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 919,
+    "task": "疑似瞌睡",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_07_021.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\":\"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 948,
+    "task": "疑似瞌睡",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_07_001.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\":\"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 955,
+    "task": "疑似瞌睡",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_07_015.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\":\"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 990,
+    "task": "疑似瞌睡",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_07_031.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\":\"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 1043,
+    "task": "疑似瞌睡",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_07_019.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\":\"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 1100,
+    "task": "疑似瞌睡",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_07_011.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\":\"有违规\"}",
+    "error_type": "false_positive"
+  }
+]

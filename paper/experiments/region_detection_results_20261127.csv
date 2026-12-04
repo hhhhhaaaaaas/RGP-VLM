@@ -1,0 +1,7 @@
+﻿class_name,validation_tiles,precision_percent,recall_percent,map50_percent,map50_95_percent
+Other view,124,98.30,92.20,99.10,98.40
+Judge and clerk view,58,100.00,99.40,99.50,99.10
+Suspect view,18,87.00,83.30,91.90,91.90
+Screen sharing,17,98.50,94.10,99.20,99.20
+No signal,11,90.70,100.00,98.80,96.80
+Overall,228,94.88,93.82,97.69,97.06

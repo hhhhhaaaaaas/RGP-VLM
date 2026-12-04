@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "images": 4617,
+  "splits": {
+    "train": {
+      "records": 4920,
+      "sha256": "c5d59e808381f3025c98694590a592de5c4c669b8556f97b3cf7b5c30bc2fece",
+      "unique_images": 3117
+    },
+    "val": {
+      "records": 1040,
+      "sha256": "378df1163337e422bdb2667f6847a341ef993db20d4e5d83c2242bf9f306af19",
+      "unique_images": 690
+    },
+    "test": {
+      "records": 1157,
+      "sha256": "b17afd132f217a327ffa434f595cb1b60204f2da6fed41785375ffeaf3b22848",
+      "unique_images": 807
+    }
+  },
+  "archive_sha256_verified": true,
+  "image_sha256_verified": true,
+  "adapter_sha256_verified": true,
+  "pretrained_sha256_verified": true
+}

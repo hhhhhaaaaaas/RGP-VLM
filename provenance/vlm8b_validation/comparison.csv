@@ -1,0 +1,8 @@
+﻿model,step,violation_recall,missed_violations,hard_false_positives,hard_false_positive_rate,ordinary_false_positives,ordinary_false_positive_rate,macro_f1,invalid_json,eligible,recall_regression_tasks
+base,,0.8325,67,16,0.06666666666666667,0,0.0,0.9134132261497674,0,False,"['坐姿不端正', '激烈行为', '疑似瞌睡', '起身离席']"
+old-lora,,0.995,2,109,0.45416666666666666,0,0.0,0.8914946832958772,0,False,[]
+checkpoint-615,615,0.985,6,39,0.1625,0,0.0,0.9549458917488407,0,True,[]
+checkpoint-123,123,0.985,6,64,0.26666666666666666,1,0.0025,0.929598346362025,0,False,['坐姿不端正']
+checkpoint-246,246,0.97,12,30,0.125,0,0.0,0.9576873747960896,0,False,"['坐姿不端正', '疑似瞌睡']"
+checkpoint-369,369,0.975,10,32,0.13333333333333333,0,0.0,0.9577593909925383,0,False,"['坐姿不端正', '疑似瞌睡']"
+checkpoint-492,492,0.9775,9,30,0.125,0,0.0,0.9607599945435495,0,False,"['坐姿不端正', '疑似瞌睡']"

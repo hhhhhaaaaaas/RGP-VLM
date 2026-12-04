@@ -1,0 +1,34 @@
+{
+  "reason": "User requested datasets/code/results only; no local model weights.",
+  "removed": [
+    {
+      "path": "pretrained\\convnext_tiny-983f1562.pth",
+      "bytes": 114419221
+    },
+    {
+      "path": "pretrained\\resnet50-11ad3fa6.pth",
+      "bytes": 102540417
+    },
+    {
+      "path": "pretrained\\rtmpose_m.zip",
+      "bytes": 50799818
+    },
+    {
+      "path": "pretrained\\ViT-B-32.pt",
+      "bytes": 353976522
+    },
+    {
+      "path": "artifacts\\qwen3_vl_30b_a3b_lora\\adapter_model.safetensors",
+      "bytes": 13426176
+    },
+    {
+      "path": "artifacts\\qwen3_vl_8b_lora\\adapter_model.safetensors",
+      "bytes": 30713512
+    },
+    {
+      "path": "C:\\Users\\dzl\\Desktop\\多模态庭审_项目\\.paper_work\\baselines_release_20261127\\vlm_source.tar.gz",
+      "bytes": 39061378
+    }
+  ],
+  "server_weights_preserved_for_training_and_evaluation": true
+}

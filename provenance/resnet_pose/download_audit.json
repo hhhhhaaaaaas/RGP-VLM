@@ -1,0 +1,22 @@
+{
+  "model": "SimpleBaseline (ResNet-50) + MLP",
+  "local_weights": 0,
+  "test_results": {
+    "n": 1157,
+    "correct": 876,
+    "accuracy": 0.7571305099394987,
+    "precision": 0.609981515711645,
+    "recall": 0.825,
+    "f1": 0.7013815090329437,
+    "macro_f1": 0.7483600917342432,
+    "tp": 330,
+    "tn": 546,
+    "fp": 211,
+    "fn": 70,
+    "mean_task_accuracy": 0.7546109315504472,
+    "mean_task_macro_f1": 0.7470318157681002
+  },
+  "pretrained_sha256": "04af38cedaab219648333b3e3bf3040ce88ab7e5a613fcb85652c40188d13a95",
+  "previous_baseline_archived": "results\\supplementary\\convnext_tiny",
+  "source_snapshot_downloaded": true
+}

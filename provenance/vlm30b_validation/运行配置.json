@@ -1,0 +1,119 @@
+{
+  "repo": "/home/autogpt/llama_factory3/LLaMA-Factory-main",
+  "training": "/home/autogpt/llama_factory3/LLaMA-Factory-main/saves/courtroom_qwen3vl30b_lora_1epoch_20261125_175012",
+  "dataset": "/home/autogpt/llama_factory3/LLaMA-Factory-main/data/courtroom_random_180_384_20261125",
+  "python": "/home/autogpt/venvs/courtroom_moe30_20261125/bin/python",
+  "output": "/home/autogpt/llama_factory3/LLaMA-Factory-main/saves/courtroom_qwen3vl30b_lora_1epoch_20261125_175012/validation_checkpoint_selection/20261127_121530",
+  "checkpoints": [
+    {
+      "name": "checkpoint-123",
+      "step": 123,
+      "path": "/home/autogpt/llama_factory3/LLaMA-Factory-main/saves/courtroom_qwen3vl30b_lora_1epoch_20261125_175012/model/checkpoint-123",
+      "adapter_sha256": "45e2b896fedf498513f1af1578ca14472fe0ae2d00451df0d4102f11fd4a38e5"
+    },
+    {
+      "name": "checkpoint-246",
+      "step": 246,
+      "path": "/home/autogpt/llama_factory3/LLaMA-Factory-main/saves/courtroom_qwen3vl30b_lora_1epoch_20261125_175012/model/checkpoint-246",
+      "adapter_sha256": "d8e58d1ef7d90325a5d169f230b4e58b36fc9c8de6a9c02cf8f12dee34841def"
+    },
+    {
+      "name": "checkpoint-369",
+      "step": 369,
+      "path": "/home/autogpt/llama_factory3/LLaMA-Factory-main/saves/courtroom_qwen3vl30b_lora_1epoch_20261125_175012/model/checkpoint-369",
+      "adapter_sha256": "133b05d0a0f1f5dcf56b0c1b57c254407330d5ddd369bec2868b497220026157"
+    },
+    {
+      "name": "checkpoint-492",
+      "step": 492,
+      "path": "/home/autogpt/llama_factory3/LLaMA-Factory-main/saves/courtroom_qwen3vl30b_lora_1epoch_20261125_175012/model/checkpoint-492",
+      "adapter_sha256": "f060505321c38176818b8fc731f8b383b3289fd8ccf6364728f58f8bc391ec1f"
+    },
+    {
+      "name": "checkpoint-615",
+      "step": 615,
+      "path": "/home/autogpt/llama_factory3/LLaMA-Factory-main/saves/courtroom_qwen3vl30b_lora_1epoch_20261125_175012/model/checkpoint-615",
+      "adapter_sha256": "8c66be2fdeaf6ea5ab24d5084a340c073cc3012cfbc284c8d94283a15fdb34cf"
+    }
+  ],
+  "gpu_uuids": [
+    "GPU-1bf0d497-a350-260d-0e9a-0fc09af8e31e",
+    "GPU-8e72c4f6-6649-2162-8b7b-758557682909"
+  ],
+  "configuration": {
+    "model_name_or_path": "/home/test_user/nfs/llm/Qwen3-VL-30B-A3B-Instruct",
+    "template": "qwen3_vl_nothink",
+    "infer_dtype": "bfloat16",
+    "image_max_pixels": 589824,
+    "flash_attn": "sdpa",
+    "stage": "sft",
+    "finetuning_type": "lora",
+    "do_sample": false,
+    "num_beams": 1,
+    "max_new_tokens": 64,
+    "repetition_penalty": 1.0
+  },
+  "batch_size": 8,
+  "seed": 42,
+  "validation_sha256": "378df1163337e422bdb2667f6847a341ef993db20d4e5d83c2242bf9f306af19",
+  "train_json_sha256": "c5d59e808381f3025c98694590a592de5c4c669b8556f97b3cf7b5c30bc2fece",
+  "test_json_sha256": "b17afd132f217a327ffa434f595cb1b60204f2da6fed41785375ffeaf3b22848",
+  "selection_rule": {
+    "reference": "checkpoint-615",
+    "eligible": "checkpoint only; zero invalid JSON; total and every-task violation true-positive counts must be at least those of reference 615 on this validation set",
+    "ranking": [
+      "lowest hard false-positive count / 240",
+      "lowest worst-task hard false-positive count / 30",
+      "lowest ordinary false-positive count / 400",
+      "highest overall macro-F1",
+      "earlier checkpoint step"
+    ],
+    "base_is_reference_only": true,
+    "frozen_before_predictions": true,
+    "test_metrics_not_used": true
+  },
+  "original_ordinary_validation_loss_history": [
+    {
+      "step": 123,
+      "epoch": 0.2,
+      "eval_loss": 0.005581764969974756,
+      "eval_runtime": 499.6389,
+      "eval_samples_per_second": 1.601,
+      "eval_steps_per_second": 0.801
+    },
+    {
+      "step": 246,
+      "epoch": 0.4,
+      "eval_loss": 0.01565701514482498,
+      "eval_runtime": 497.885,
+      "eval_samples_per_second": 1.607,
+      "eval_steps_per_second": 0.803
+    },
+    {
+      "step": 369,
+      "epoch": 0.6,
+      "eval_loss": 0.0037790932692587376,
+      "eval_runtime": 496.4972,
+      "eval_samples_per_second": 1.611,
+      "eval_steps_per_second": 0.806
+    },
+    {
+      "step": 492,
+      "epoch": 0.8,
+      "eval_loss": 0.0035762181505560875,
+      "eval_runtime": 497.9909,
+      "eval_samples_per_second": 1.606,
+      "eval_steps_per_second": 0.803
+    },
+    {
+      "step": 615,
+      "epoch": 1.0,
+      "eval_loss": 0.0027967439964413643,
+      "eval_runtime": 498.0075,
+      "eval_samples_per_second": 1.606,
+      "eval_steps_per_second": 0.803
+    }
+  ],
+  "created_at": "2026-11-27T12:15:30.952184+08:00",
+  "pid": 3812109
+}

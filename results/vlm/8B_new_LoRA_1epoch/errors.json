@@ -1,0 +1,592 @@
+[
+  {
+    "index": 326,
+    "task": "疑似瞌睡",
+    "source": "standard",
+    "image": "images/test/07_疑似瞌睡/test_07_drowsy_043.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\": \"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 360,
+    "task": "坐姿不端正",
+    "source": "standard",
+    "image": "images/test/05_坐姿不端正/test_05_posture_010.png",
+    "expected": "有违规",
+    "predicted": "无违规",
+    "raw_prediction": "{\"是否违规\": \"无违规\"}",
+    "error_type": "false_negative"
+  },
+  {
+    "index": 815,
+    "task": "吸烟",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_03_014.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 818,
+    "task": "起身离席",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_04_010.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 819,
+    "task": "激烈行为",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_08_039.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 823,
+    "task": "打电话",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_02_038.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 826,
+    "task": "坐姿不端正",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_05_043.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 838,
+    "task": "起身离席",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_04_031.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 846,
+    "task": "起身离席",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_04_012.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 873,
+    "task": "坐姿不端正",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_05_003.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 878,
+    "task": "疑似瞌睡",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_07_041.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 880,
+    "task": "吸烟",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_03_026.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 886,
+    "task": "激烈行为",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_08_019.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 889,
+    "task": "打电话",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_02_016.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 890,
+    "task": "起身离席",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_04_026.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 907,
+    "task": "打电话",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_02_032.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 910,
+    "task": "吸烟",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_03_013.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 916,
+    "task": "吸烟",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_03_043.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 919,
+    "task": "疑似瞌睡",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_07_021.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 924,
+    "task": "吸烟",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_03_011.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 926,
+    "task": "玩手机",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_01_020.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 930,
+    "task": "激烈行为",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_08_009.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 942,
+    "task": "起身离席",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_04_032.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 948,
+    "task": "疑似瞌睡",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_07_001.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 962,
+    "task": "起身离席",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_04_042.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 968,
+    "task": "吸烟",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_03_031.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 973,
+    "task": "打电话",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_02_050.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 974,
+    "task": "起身离席",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_04_022.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 976,
+    "task": "疑似瞌睡",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_07_033.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 981,
+    "task": "疑似瞌睡",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_07_013.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 990,
+    "task": "疑似瞌睡",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_07_031.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 995,
+    "task": "打电话",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_02_018.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 1000,
+    "task": "起身离席",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_04_021.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 1005,
+    "task": "打电话",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_02_036.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 1014,
+    "task": "坐姿不端正",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_05_014.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 1015,
+    "task": "起身离席",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_04_046.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 1022,
+    "task": "起身离席",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_04_002.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 1027,
+    "task": "坐姿不端正",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_05_038.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 1030,
+    "task": "坐姿不端正",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_05_044.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 1032,
+    "task": "激烈行为",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_08_049.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 1038,
+    "task": "玩手机",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_01_040.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 1040,
+    "task": "玩手机",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_01_031.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 1041,
+    "task": "坐姿不端正",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_05_048.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 1047,
+    "task": "起身离席",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_04_011.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 1050,
+    "task": "吸烟",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_03_023.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 1061,
+    "task": "打电话",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_02_003.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 1065,
+    "task": "坐姿不端正",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_05_018.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 1066,
+    "task": "坐姿不端正",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_05_024.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 1072,
+    "task": "打电话",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_02_008.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 1074,
+    "task": "起身离席",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_04_050.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 1080,
+    "task": "坐姿不端正",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_05_008.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 1081,
+    "task": "疑似瞌睡",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_07_025.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 1085,
+    "task": "疑似瞌睡",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_07_043.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 1086,
+    "task": "打电话",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_02_043.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 1098,
+    "task": "吸烟",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_03_003.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 1099,
+    "task": "玩手机",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_01_022.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 1100,
+    "task": "疑似瞌睡",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_07_011.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 1105,
+    "task": "坐姿不端正",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_05_028.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  },
+  {
+    "index": 1106,
+    "task": "打电话",
+    "source": "hard",
+    "image": "images/test/09_未违规/hard_02_013.png",
+    "expected": "无违规",
+    "predicted": "有违规",
+    "raw_prediction": "{\"是否违规\": \"有违规\"}",
+    "error_type": "false_positive"
+  }
+]

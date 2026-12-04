@@ -1,0 +1,59 @@
+{
+  "state": "completed",
+  "epochs": 1,
+  "optimizer_steps": 615,
+  "train_records": 4920,
+  "validation_records": 800,
+  "validation_history": [
+    {
+      "step": 123,
+      "epoch": 0.2,
+      "eval_loss": 0.005581764969974756,
+      "eval_runtime": 499.6389,
+      "eval_samples_per_second": 1.601,
+      "eval_steps_per_second": 0.801
+    },
+    {
+      "step": 246,
+      "epoch": 0.4,
+      "eval_loss": 0.01565701514482498,
+      "eval_runtime": 497.885,
+      "eval_samples_per_second": 1.607,
+      "eval_steps_per_second": 0.803
+    },
+    {
+      "step": 369,
+      "epoch": 0.6,
+      "eval_loss": 0.0037790932692587376,
+      "eval_runtime": 496.4972,
+      "eval_samples_per_second": 1.611,
+      "eval_steps_per_second": 0.806
+    },
+    {
+      "step": 492,
+      "epoch": 0.8,
+      "eval_loss": 0.0035762181505560875,
+      "eval_runtime": 497.9909,
+      "eval_samples_per_second": 1.606,
+      "eval_steps_per_second": 0.803
+    },
+    {
+      "step": 615,
+      "epoch": 1.0,
+      "eval_loss": 0.0027967439964413643,
+      "eval_runtime": 498.0075,
+      "eval_samples_per_second": 1.606,
+      "eval_steps_per_second": 0.803
+    }
+  ],
+  "best_step": 615,
+  "best_eval_loss": 0.0027967439964413643,
+  "best_adapter": "/home/autogpt/llama_factory3/LLaMA-Factory-main/saves/courtroom_qwen3vl30b_lora_1epoch_20261125_175012/model/checkpoint-615",
+  "last_adapter": "/home/autogpt/llama_factory3/LLaMA-Factory-main/saves/courtroom_qwen3vl30b_lora_1epoch_20261125_175012/model",
+  "environment": "/home/autogpt/venvs/courtroom_moe30_20261125",
+  "gpus": [
+    "GPU-1bf0d497-a350-260d-0e9a-0fc09af8e31e",
+    "GPU-8e72c4f6-6649-2162-8b7b-758557682909"
+  ],
+  "training_scope": "Attention q/k/v/o LoRA, rank 8; vision, projector, router and expert weights frozen."
+}

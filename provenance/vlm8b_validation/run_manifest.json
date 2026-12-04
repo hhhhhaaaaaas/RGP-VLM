@@ -1,0 +1,90 @@
+{
+  "repo": "/home/autogpt/llama_factory3/LLaMA-Factory-main",
+  "training": "/home/autogpt/llama_factory3/LLaMA-Factory-main/saves/courtroom_qwen3vl8b_lora_1epoch_20261127_134210",
+  "dataset": "/home/autogpt/llama_factory3/LLaMA-Factory-main/data/courtroom_random_180_384_20261125",
+  "python": "/home/autogpt/venvs/courtroom_moe30_20261125/bin/python",
+  "output": "/home/autogpt/llama_factory3/LLaMA-Factory-main/saves/courtroom_qwen3vl8b_lora_1epoch_20261127_134210/comparison/8b_validation",
+  "split": "val",
+  "split_hashes": {
+    "train": "c5d59e808381f3025c98694590a592de5c4c669b8556f97b3cf7b5c30bc2fece",
+    "val": "378df1163337e422bdb2667f6847a341ef993db20d4e5d83c2242bf9f306af19",
+    "test": "b17afd132f217a327ffa434f595cb1b60204f2da6fed41785375ffeaf3b22848"
+  },
+  "validation_sha256": "378df1163337e422bdb2667f6847a341ef993db20d4e5d83c2242bf9f306af19",
+  "gpu_uuids": [
+    "GPU-1bf0d497-a350-260d-0e9a-0fc09af8e31e",
+    "GPU-8e72c4f6-6649-2162-8b7b-758557682909"
+  ],
+  "checkpoints": [
+    {
+      "name": "checkpoint-123",
+      "path": "/home/autogpt/llama_factory3/LLaMA-Factory-main/saves/courtroom_qwen3vl8b_lora_1epoch_20261127_134210/model/checkpoint-123",
+      "adapter_sha256": "392d460feed7312da8f99ab5a2888e9e71eeea2f8e23734eb700e6552db532dc"
+    },
+    {
+      "name": "checkpoint-246",
+      "path": "/home/autogpt/llama_factory3/LLaMA-Factory-main/saves/courtroom_qwen3vl8b_lora_1epoch_20261127_134210/model/checkpoint-246",
+      "adapter_sha256": "a5375ab9ac4ff8a4afe5113177531e3339e0a4a86a656f561ee8d888ad90f05d"
+    },
+    {
+      "name": "checkpoint-369",
+      "path": "/home/autogpt/llama_factory3/LLaMA-Factory-main/saves/courtroom_qwen3vl8b_lora_1epoch_20261127_134210/model/checkpoint-369",
+      "adapter_sha256": "1c0c5a62f5bd9a6dfe3f5025abcb6b6fb82ec4b2cfea059d9270e6d037faaa4e"
+    },
+    {
+      "name": "checkpoint-492",
+      "path": "/home/autogpt/llama_factory3/LLaMA-Factory-main/saves/courtroom_qwen3vl8b_lora_1epoch_20261127_134210/model/checkpoint-492",
+      "adapter_sha256": "bec4d21b3d474c547054e6b5e374f421c94b2046fc6de6490f16ec002a61132a"
+    },
+    {
+      "name": "checkpoint-615",
+      "path": "/home/autogpt/llama_factory3/LLaMA-Factory-main/saves/courtroom_qwen3vl8b_lora_1epoch_20261127_134210/model/checkpoint-615",
+      "adapter_sha256": "4fe1dab60f7cb33031a2024dd3b6ab479b37e56d78f20507ac5a536faa68f0d5"
+    },
+    {
+      "name": "old-lora",
+      "path": "/home/autogpt/llama_factory3/LLaMA-Factory-main/saves/courtroom_qwen3vl8b_lora_20261123_144001",
+      "adapter_sha256": "a28241ace19a390cd4710288665c7bcd559c4bf1dbce48481dcd94d7ab8ba2b1"
+    }
+  ],
+  "jobs": [
+    "base",
+    "old-lora",
+    "checkpoint-615",
+    "checkpoint-123",
+    "checkpoint-246",
+    "checkpoint-369",
+    "checkpoint-492"
+  ],
+  "initial_adapter": "checkpoint-615",
+  "configuration": {
+    "model_name_or_path": "/home/test_user/nfs/llm/Qwen3-VL-8B-Instruct",
+    "template": "qwen3_vl_nothink",
+    "infer_dtype": "bfloat16",
+    "image_max_pixels": 589824,
+    "flash_attn": "sdpa",
+    "stage": "sft",
+    "finetuning_type": "lora",
+    "do_sample": false,
+    "num_beams": 1,
+    "max_new_tokens": 64,
+    "repetition_penalty": 1.0
+  },
+  "batch_size": 8,
+  "seed": 42,
+  "perform_selection": true,
+  "selection_rule": {
+    "reference": "checkpoint-615",
+    "eligible": "New checkpoint only; zero invalid JSON; total and each-task violation TP >= reference on validation.",
+    "ranking": [
+      "hard false positives",
+      "worst-task hard false positives",
+      "ordinary false positives",
+      "descending macro-F1",
+      "earlier step"
+    ],
+    "frozen_before_predictions": true,
+    "test_not_used": true
+  },
+  "frozen_before_predictions": true
+}

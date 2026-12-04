@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "courtroom-behavior-benchmark"
+version = "0.1.0"
+description = "Eight task-specific binary classifiers for synthetic courtroom person images"
+requires-python = ">=3.10"
+dependencies = ["torch==2.6.0", "torchvision==0.21.0", "numpy==1.26.4", "Pillow==11.3.0"]
+
+[project.optional-dependencies]
+baselines = ["open_clip_torch==2.32.0", "timm==1.0.22", "rtmlib==0.0.16", "onnxruntime==1.20.1", "opencv-python==4.11.0.86", "ftfy==6.3.1", "mmengine==0.10.7"]
+vlm = ["transformers==4.57.1", "peft==0.17.1", "accelerate==1.11.0", "datasets==4.0.0", "trl==0.9.6", "deepspeed==0.16.9"]
+
+[project.scripts]
+courtroom-train = "courtroom_bench.train:main"
+courtroom-evaluate = "courtroom_bench.evaluate:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
