@@ -21,8 +21,8 @@ Checkpoint metadata records Ultralytics 8.3.220.
 The original server `train.py` is reusable and was edited across experiments;
 its current default of 100 epochs is not the historical `exp33` run's
 80-epoch configuration. The server's current dataset YAML also belongs to a
-different two-class task, so it is excluded. Use the explicit five-class
-example configuration and your own private camera-tile annotations instead.
+different two-class task, so it is excluded. Use the five-class
+configuration supplied with this repository instead.
 
 ## Installation and data
 
@@ -32,12 +32,21 @@ On the training server, install the project with its YOLO extra:
 pip install -e '.[yolo]'
 ```
 
-Copy `configs/yolo_camera_tiles.example.yaml` to a local configuration and
-set its dataset path. Labels follow the ordinary YOLO detection format:
+The selected detector data are now included in `datasets/camera_tiles_v1/`:
+454 training images and 40 validation images, each with a matching label.
+Use `configs/yolo_camera_tiles.yaml` from the repository root. Labels follow
+the ordinary YOLO detection format:
 `class_id center_x center_y width height`, normalized to image dimensions.
-The paper describes 454 training and 40 validation images. These real
-full-scene detector images and model weights are not published with the
-synthetic behavior images. Keep a machine-specific YAML outside the repo.
+The images retain their original resolution and split membership; public
+filenames use neutral sequential identifiers. Checksums cover all image
+and label bytes. No model weights are included. After `git lfs pull`, run
+`python scripts/yolo/verify_dataset.py` to verify this separate detector set.
+The source split has two exact image contents shared between train and val;
+this is documented in the dataset README and retained with the original split.
+For another dataset, copy `configs/yolo_camera_tiles.example.yaml` and set
+an absolute dataset root. The portable scripts resolve the distributed
+configuration relative to the repository root, without relying on the
+Ultralytics global dataset directory.
 
 ## Training
 
@@ -45,7 +54,7 @@ After verifying which GPU is free, choose it by UUID, then use visible index 0:
 
 ```bash
 export CUDA_VISIBLE_DEVICES=GPU-your-confirmed-free-device
-python scripts/yolo/train.py --data /private/path/camera_tiles.yaml --device 0
+python scripts/yolo/train.py --data configs/yolo_camera_tiles.yaml --device 0
 ```
 
 The default training recipe follows the stored region run: YOLO11x
@@ -58,10 +67,10 @@ actually launched; pass `--model /server/path/yolo11x.pt` for existing weights.
 
 ```bash
 python scripts/yolo/evaluate.py --weights /server/path/best.pt \
-  --data /private/path/camera_tiles.yaml --split val --device 0
+  --data configs/yolo_camera_tiles.yaml --split val --device 0
 # Only when the YAML defines a genuinely separate test split:
 python scripts/yolo/evaluate.py --weights /server/path/best.pt \
-  --data /private/path/camera_tiles.yaml --split test --device 0
+  --data /your/path/independent_test.yaml --split test --device 0
 ```
 
 This writes detection precision, recall, mAP50 and mAP50:95 plus plots.

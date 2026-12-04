@@ -17,6 +17,7 @@ cache/
 outputs/
 *.part
 *.tmp
+*.cache
 .DS_Store
 Thumbs.db
 paper/*.aux

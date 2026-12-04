@@ -12,5 +12,7 @@ retain their original notices in `TEMPLATE_LICENSE.txt`.
 `experiments/` contains the numerical records behind the paper tables.
 Keep author-supplied spatial and temporal summaries distinct from the
 reproducible still-image prediction files in the repository's `results/`.
-Confidential source videos and real full-scene frames are not distributed.
+The separately released YOLO detector images live in
+`datasets/camera_tiles_v1/` at the repository root. Source videos and the
+matched full-scene frames for the spatial ablation remain outside that release.
 The manuscript is a research draft and is not covered by the MIT code license.

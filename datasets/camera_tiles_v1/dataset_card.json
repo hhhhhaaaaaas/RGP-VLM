@@ -1,0 +1,48 @@
+{
+  "name": "camera_tiles_v1",
+  "published_date": "2026-12-04",
+  "task": "Camera-tile detection; separate from person-level behavior classification",
+  "class_names": {
+    "0": "other",
+    "1": "judge_clerk",
+    "2": "suspect",
+    "3": "screen",
+    "4": "no_signal"
+  },
+  "splits": {
+    "train": {
+      "images": 454,
+      "labels": 454,
+      "annotated_boxes": 2564,
+      "boxes_per_class": {
+        "other": 1367,
+        "judge_clerk": 706,
+        "suspect": 263,
+        "screen": 117,
+        "no_signal": 111
+      }
+    },
+    "val": {
+      "images": 40,
+      "labels": 40,
+      "annotated_boxes": 228,
+      "boxes_per_class": {
+        "other": 124,
+        "judge_clerk": 58,
+        "suspect": 18,
+        "screen": 17,
+        "no_signal": 11
+      }
+    }
+  },
+  "independent_test_split": false,
+  "source_image_bytes_preserved": true,
+  "source_label_bytes_preserved": true,
+  "source_filenames_published": false,
+  "renaming": "Neutral per-split sequential image/label names",
+  "images_resized": false,
+  "cache_files_included": false,
+  "model_weights_included": false,
+  "cross_split_identical_image_hashes": 2,
+  "image_storage": "Git binary files; separate behavior image set remains Git LFS"
+}

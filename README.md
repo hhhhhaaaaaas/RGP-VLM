@@ -135,6 +135,7 @@ git clone https://github.com/hhhhhaaaaaas/RGP-VLM.git
 cd RGP-VLM
 git lfs pull
 python scripts/verify_dataset.py
+python scripts/yolo/verify_dataset.py
 ```
 
 此后代码、数据标注和论文统一在本仓库修改。论文入口为
@@ -146,8 +147,8 @@ TeX Live/Overleaf 环境编译 SVG。代码入口、复现配置和结果路径�
 原始 `train.json`、`val.json`、`test.json` 保持服务器字节和 SHA-256 不变。
 本仓库没有复制绝对路径辅助标签、历史尺寸处理清单、未引用图片及旧版论文配图。
 原始日志中的历史服务器路径仅用于追溯，复现入口均从仓库相对路径加载数据。
-合成图片数据集不包含真实庭审全景或连续帧视频；论文中相应作者提供的统计
-及保密说明与可公开的静态图像实验分开记录。
+行为识别的合成图片集与YOLO区域检测图片集分开维护。此次YOLO数据公开
+不包含论文空间消融中另外配对的完整画面，也不包含连续帧实验的源视频。
 
 代码继续采用 MIT，第三方组件保留其许可证；论文和图片不自动适用代码的
 MIT 许可，数据条款见 `DATASET_LICENSE.md`。
@@ -157,6 +158,11 @@ MIT 许可，数据条款见 `DATASET_LICENSE.md`。
 
 服务器原始训练、验证及裁剪测试源码与`exp33`日志已收录。新的可移植入口为
 `scripts/yolo/train.py`、`scripts/yolo/evaluate.py`及`scripts/yolo/predict.py`。
-安装与运行步骤见 [YOLO训练与测试](docs/YOLO.md)，五类示例配置在
-`configs/yolo_camera_tiles.example.yaml`。YOLO源码与本文的八行为分类代码分开维护；
-真实庭审区域检测图片及模型权重没有公开上传。
+安装与运行步骤见 [YOLO训练与测试](docs/YOLO.md)。区域检测图片与标签位于
+`datasets/camera_tiles_v1/`：**454张训练图、40张验证图及494份检测标签**，
+检测框分别为2,564和228个。图片按原分辨率保留，公开文件名采用中性编号；
+图片和标签内容未改动。现有40张是验证集，没有另建或重命名为独立测试集。
+
+可直接使用 `configs/yolo_camera_tiles.yaml` 训练和验证；
+`configs/yolo_camera_tiles.example.yaml` 用于配置其他数据。YOLO源码、数据和
+八行为分类代码分别维护。模型权重及YOLO生成缓存没有上传。

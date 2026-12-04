@@ -20,9 +20,14 @@ def main():
         parser.error("Dataset YAML does not exist")
     from ultralytics import YOLO
 
+    # Ultralytics otherwise resolves relative dataset roots under its global
+    # datasets_dir. Resolve this repository's root explicitly for portable use.
+    from dataset_config import prepare_data_yaml
+    data_yaml = prepare_data_yaml(args.data, args.project / "dataset_configs")
+
     model = YOLO(args.model)
     results = model.train(
-        data=str(args.data.resolve()), device=args.device, epochs=args.epochs,
+        data=str(data_yaml), device=args.device, epochs=args.epochs,
         batch=args.batch, imgsz=args.imgsz, workers=args.workers,
         project=str(args.project), name=args.name, exist_ok=False,
         pretrained=True, optimizer="auto", lr0=0.001, lrf=0.01,

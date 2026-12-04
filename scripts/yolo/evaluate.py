@@ -23,8 +23,10 @@ def main():
     definition = yaml.safe_load(args.data.read_text(encoding="utf-8"))
     if not definition.get(args.split):
         parser.error(f"Dataset YAML does not define the requested {args.split} split")
+    from dataset_config import prepare_data_yaml
+    data_yaml = prepare_data_yaml(args.data, args.project / "dataset_configs")
     metrics = YOLO(str(args.weights)).val(
-        data=str(args.data.resolve()), split=args.split, device=args.device,
+        data=str(data_yaml), split=args.split, device=args.device,
         imgsz=args.imgsz, batch=args.batch, project=str(args.project),
         name=args.name, exist_ok=False, plots=True,
     )

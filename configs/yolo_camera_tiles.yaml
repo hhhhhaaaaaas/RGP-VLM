@@ -1,0 +1,10 @@
+# Paths are relative to the repository root, as used by scripts/yolo/*.py.
+path: datasets/camera_tiles_v1
+train: images/train
+val: images/val
+names:
+  0: other
+  1: judge_clerk
+  2: suspect
+  3: screen
+  4: no_signal

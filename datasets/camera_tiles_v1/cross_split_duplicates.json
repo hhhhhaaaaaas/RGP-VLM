@@ -1,0 +1,24 @@
+{
+  "exact_shared_image_hashes": 2,
+  "split_preserved": true,
+  "pairs": [
+    {
+      "image_sha256": "be5e202cc54ccf894c31a13847371fdffde715f526a8bf46deb431c14bb84d44",
+      "train_images": [
+        "images/train/train_0161.jpg"
+      ],
+      "val_images": [
+        "images/val/val_0012.jpg"
+      ]
+    },
+    {
+      "image_sha256": "e4214f35b344b4225634c47ed3d672cac5eba17c0d704bbffbbc2296e80f166b",
+      "train_images": [
+        "images/train/train_0451.jpg"
+      ],
+      "val_images": [
+        "images/val/val_0001.jpg"
+      ]
+    }
+  ]
+}
